@@ -18,3 +18,5 @@ tests
 /node_modules/**
 
 /scripts/**
+index_old*.html
+zakaa-portfolio-selected.html
