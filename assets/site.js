@@ -1,9 +1,21 @@
 (() => {
+  // Site version: v1.<number of the latest merged PR>. Bump this one line with every merged PR.
+  const SITE_VERSION = '1.16';
+  const footer = document.querySelector('footer');
+  if (!footer) return;
+  const tag = document.createElement('small');
+  tag.className = 'site-version';
+  tag.dir = 'ltr';
+  tag.textContent = 'v' + SITE_VERSION;
+  tag.style.cssText = 'display:block;margin-top:10px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.45;text-align:center';
+  (footer.querySelector('.wrap') || footer).appendChild(tag);
+})();
+(() => {
   const root = document.documentElement;
   const menu = document.getElementById('menu-toggle');
   const links = document.getElementById('navlinks');
   const language = document.getElementById('lang-toggle');
-  const englishPaths = new Set(['/about', '/services', '/products', '/initiatives', '/projects', '/ai-software', '/erp360', '/academy']);
+  const englishPaths = new Set(['/about', '/services', '/products', '/initiatives', '/projects', '/ai-software', '/erp360', '/academy', '/worktracker', '/yourspace', '/gathering', '/madinaty-ai', '/autostop', '/loqma', '/eduflow', '/masar', '/souk-el-kanto', '/consulting', '/websites-ecommerce']);
   function closeMenu() { links.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }
   function setLanguage(lang) {
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
