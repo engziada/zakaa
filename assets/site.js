@@ -1,6 +1,6 @@
 (() => {
   // Site version: v1.<number of the latest merged PR>. Bump this one line with every merged PR.
-  const SITE_VERSION = '1.17';
+  const SITE_VERSION = '1.18';
   const footer = document.querySelector('footer');
   if (!footer) return;
   const tag = document.createElement('small');
