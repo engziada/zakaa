@@ -13,6 +13,14 @@ export default {
       return Response.redirect(url, 301);
     }
 
+    const legacyRoutes = ["/index_old", "/index_old2", "/index_old3", "/zakaa-portfolio-selected"];
+    const legacyPath = url.pathname.replace(/\.html$/, "");
+    if (legacyRoutes.includes(legacyPath)) {
+      url.pathname = "/";
+      url.search = "";
+      return Response.redirect(url, 301);
+    }
+
     if (url.pathname === "/en/index.html") {
       url.pathname = "/en/";
       return Response.redirect(url, 301);
