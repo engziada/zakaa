@@ -3,7 +3,7 @@
   const menu = document.getElementById('menu-toggle');
   const links = document.getElementById('navlinks');
   const language = document.getElementById('lang-toggle');
-  const englishPaths = new Set(['/ai-software', '/erp360', '/academy']);
+  const englishPaths = new Set(['/about', '/services', '/products', '/initiatives', '/projects', '/ai-software', '/erp360', '/academy']);
   function closeMenu() { links.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }
   function setLanguage(lang) {
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
