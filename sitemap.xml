@@ -98,24 +98,132 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/erp360"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/erp360"/>
   </url>
-  <url><loc>https://zakaa-ai.net/worktracker</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/yourspace</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/gathering</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/madinaty-ai</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/autostop</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/loqma</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/souk-el-kanto</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/masar</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/eduflow</loc>
-    <lastmod>2026-11-29</lastmod></url>
+  <url>
+    <loc>https://zakaa-ai.net/worktracker</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/worktracker"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/worktracker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/worktracker"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/worktracker</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/worktracker"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/worktracker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/worktracker"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/yourspace</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/yourspace"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/yourspace"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/yourspace"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/yourspace</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/yourspace"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/yourspace"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/yourspace"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/gathering</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/gathering"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/gathering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/gathering"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/gathering</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/gathering"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/gathering"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/gathering"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/madinaty-ai</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/madinaty-ai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/madinaty-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/madinaty-ai"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/madinaty-ai</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/madinaty-ai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/madinaty-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/madinaty-ai"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/autostop</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/autostop"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/autostop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/autostop"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/autostop</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/autostop"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/autostop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/autostop"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/loqma</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/loqma"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/loqma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/loqma"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/loqma</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/loqma"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/loqma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/loqma"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/souk-el-kanto</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/souk-el-kanto"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/souk-el-kanto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/souk-el-kanto"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/souk-el-kanto</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/souk-el-kanto"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/souk-el-kanto"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/souk-el-kanto"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/masar</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/masar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/masar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/masar"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/masar</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/masar"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/masar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/masar"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/eduflow</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/eduflow"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/eduflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/eduflow"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/eduflow</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/eduflow"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/eduflow"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/eduflow"/>
+  </url>
   <url>
     <loc>https://zakaa-ai.net/ai-software</loc>
     <lastmod>2026-11-29</lastmod>
@@ -130,10 +238,34 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/ai-software"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/ai-software"/>
   </url>
-  <url><loc>https://zakaa-ai.net/websites-ecommerce</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/consulting</loc>
-    <lastmod>2026-11-29</lastmod></url>
+  <url>
+    <loc>https://zakaa-ai.net/websites-ecommerce</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/websites-ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/websites-ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/websites-ecommerce"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/websites-ecommerce</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/websites-ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/websites-ecommerce"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/websites-ecommerce"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/consulting</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/consulting"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/consulting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/consulting"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/consulting</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/consulting"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/consulting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/consulting"/>
+  </url>
   <url>
     <loc>https://zakaa-ai.net/academy</loc>
     <lastmod>2026-11-29</lastmod>
