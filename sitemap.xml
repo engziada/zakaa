@@ -14,16 +14,76 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/"/>
   </url>
-  <url><loc>https://zakaa-ai.net/about</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/products</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/services</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/initiatives</loc>
-    <lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://zakaa-ai.net/projects</loc>
-    <lastmod>2026-11-29</lastmod></url>
+  <url>
+    <loc>https://zakaa-ai.net/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/about"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/about</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/about"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/products</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/products"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/products"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/products"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/products</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/products"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/products"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/products"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/services</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/services"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/services</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/services"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/initiatives</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/initiatives"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/initiatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/initiatives"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/initiatives</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/initiatives"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/initiatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/initiatives"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/projects</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/projects"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/projects</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/projects"/>
+  </url>
   <url>
     <loc>https://zakaa-ai.net/erp360</loc>
     <lastmod>2026-11-29</lastmod>

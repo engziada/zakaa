@@ -1,5 +1,7 @@
 (() => {
  const root=document.documentElement,button=document.getElementById('theme-toggle');
+ // zakaa-theme-persist: remember the resolved theme on first visit so navigation cannot flip it
+ (()=>{try{const s=localStorage.getItem('zakaa-theme');if(s!=='light'&&s!=='dark'){localStorage.setItem('zakaa-theme',root.dataset.theme==='light'?'light':'dark')}}catch(e){}})();
  function sync(){
   const light=root.dataset.theme==='light',ar=root.lang==='ar';
   button.textContent=light?'☾':'☀';
