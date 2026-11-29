@@ -4,7 +4,7 @@ window.ZAKAA_RESTORED_COPY = {
     "top2": "BUILT AROUND YOUR BUSINESS ↗",
     "heroEyebrow": "THE INTELLIGENCE LAYER FOR GROWING BUSINESSES",
     "heroTitle": "Less busy.<br><em>More</em> <span class=\"highlight\">brilliant.</span>",
-    "heroGeo": "We build software and AI systems and train teams, from Cairo to Morocco and the Gulf.",
+    "heroGeo": "Serving from Cairo to the whole Arab world.",
     "heroDesc": "We connect business advice, practical training and intelligent software to help people and organizations move forward. Choose a solution built around you, or a ready-made product that can grow with your business.",
     "bookShort": "Book a consultation",
     "explore": "Explore our solutions",
