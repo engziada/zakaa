@@ -267,6 +267,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   line-height: 1.85;
   max-width: 480px;
 }
+.hero-tagline {
+  color: var(--copper);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
 .hero-buttons { gap: 14px; margin-top: 32px; }
 .hero-foot {
   margin-top: 48px;
