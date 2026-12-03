@@ -98,3 +98,6 @@ html[data-theme="light"] .catalog-site:has(main > #home) .catalog-card:is(:hover
   opacity: .42;
   filter: brightness(.5) sepia(.8) drop-shadow(0 0 14px rgba(201, 147, 59, 0.4));
 }
+
+/* Support & infrastructure band (homepage) */
+.support-band{padding-block:56px 24px}.support-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:28px}.support-head .eyebrow{flex-basis:100%;margin:0}.support-head h2{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.15;flex:1 1 360px}.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.support-card{border:1px solid var(--line);border-radius:10px;background:var(--white);padding:26px;transition:border-color .2s,transform .2s}.support-card:hover{border-color:var(--copper);transform:translateY(-3px)}.support-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--copper);color:var(--copper);font-size:20px;margin-bottom:16px}.support-card h3{font-size:20px;margin:0 0 10px}.support-card p{font-size:14px;line-height:1.7;color:var(--muted);margin:0}@media(max-width:900px){.support-grid{grid-template-columns:1fr}.support-band{padding-block:40px 12px}}
