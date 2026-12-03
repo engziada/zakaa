@@ -30,7 +30,7 @@ items = [
         ('Manage pricing rules, jobs and subscriptions.', 'إدارة قواعد التسعير والمهام والاشتراكات.'),
         ('Administration tools and Excel exports support everyday operations.', 'أدوات إدارة وتصدير إلى Excel لدعم التشغيل اليومي.')
     ]),
-    item('gathering', 'Gathering', 'Gathering', 'products', 'event', 'Organize Arabic event journeys from registration to attendance and prize draws.', 'تنظيم تجربة الفعاليات بالعربية من التسجيل إلى الحضور وسحب الجوائز.', [
+    item('gathering', 'Liqa', 'لقاء', 'products', 'event', 'Organize Arabic event journeys from registration to attendance and prize draws.', 'تنظيم تجربة الفعاليات بالعربية من التسجيل إلى الحضور وسحب الجوائز.', [
         ('Collect RSVPs and import guest lists from Excel.', 'جمع تأكيدات الحضور واستيراد قوائم الضيوف من Excel.'),
         ('Track attendance and event demographics.', 'متابعة الحضور والإحصاءات الخاصة بالفعالية.'),
         ('Manage event branding, prizes and draws.', 'إدارة هوية الفعالية والجوائز والسحوبات.')
@@ -221,7 +221,7 @@ trust_block = f'''<section class="section profile" id="trust"><div class="wrap">
 
 support_band = '<section class="support-band wrap" id="support" aria-labelledby="support-title"><div class="support-head">' + t('SUPPORT & INFRASTRUCTURE', 'الدعم والبنية التحتية', 'p', 'eyebrow') + t('We run it. We answer when you need us.', 'نشغّلها، ونرد عليك وقت ما تحتاجنا.', 'h2').replace('<h2 class=""', '<h2 id="support-title"') + '<a class="btn support-cta" href="https://wa.me/201026655008">' + t('Message us on WhatsApp ↗', 'راسلنا على واتساب ↗') + '</a></div><div class="support-grid">' + ''.join('<article class="support-card"><span class="support-icon" aria-hidden="true">' + ic + '</span>' + t(te, ta, 'h3') + t(de, da, 'p') + '</article>' for ic, te, ta, de, da in [('☏', 'WhatsApp support, 24/7', 'دعم على واتساب ٢٤ ساعة / ٧ أيام', 'Reach our team on WhatsApp any hour, any day of the week.', 'تواصل مع فريقنا على واتساب في أي ساعة وأي يوم في الأسبوع.'), ('◈', 'Domains & hosting', 'الدومين والاستضافة', 'Domain registration and hosting for your website or app, at competitive prices.', 'تسجيل الدومين واستضافة موقعك أو تطبيقك بأسعار تنافسية.'), ('▣', 'Modern, secure databases', 'قواعد بيانات حديثة وآمنة', 'Up-to-date, secure database setup and management for your data.', 'إعداد وإدارة قواعد بيانات حديثة وآمنة لبياناتك.')]) + '</div></section>'
 home_body = hero + support_band + trust_block + bento_section
-page('', 'AI, Software & Learning', 'الذكاء الاصطناعي والبرمجيات والتعلم', 'Zaka2: AI and software services, ERP360, WorkTracker, YourSpace, Gathering and programming training in Cairo.', 'ذكاء: خدمات الذكاء الاصطناعي والبرمجيات ومنتجات ERP360 وWorkTracker وYourSpace وGathering وتدريب البرمجة في القاهرة.', home_body)
+page('', 'AI, Software & Learning', 'الذكاء الاصطناعي والبرمجيات والتعلم', 'Zaka2: AI and software services, ERP360, WorkTracker, YourSpace, Liqa and programming training in Cairo.', 'ذكاء: خدمات الذكاء الاصطناعي والبرمجيات ومنتجات ERP360 وWorkTracker وYourSpace ولقاء وتدريب البرمجة في القاهرة.', home_body)
 
 # ==============================================================================
 # ABOUT PAGE GENERATION: ALEXANDRIAN ASTROLABE CENTERPIECE
@@ -321,7 +321,7 @@ product_cards_bento = f'''<section class="catalog-section wrap">
 
     <div class="spec-box" data-slug="gathering">
       <span class="bento-badge">{t('EVENT INTELLIGENCE', 'تنظيم الفعاليات الذكية')}</span>
-      <h3>Gathering</h3>
+      <h3>Liqa</h3>
       <p>{t('Organize Arabic event journeys from online RSVP to QR check-in, attendance analytics and live prize draws.', 'تنظيم تجربة الفعاليات بالعربية من التسجيل الإلكتروني ومسح QR إلى الإحصاءات وسحب الجوائز المباشر.')}</p>
       <ul class="spec-list">
         <li>{t('Branded Arabic registration pages with custom form fields', 'صفحات تسجيل بهوية الفعالية ونماذج مخصصة بالعربية')}</li>
@@ -329,7 +329,7 @@ product_cards_bento = f'''<section class="catalog-section wrap">
         <li>{t('Fast check-in scanner via smartphone camera', 'مسح وتأكيد الحضور السريع عبر كاميرا الهاتف')}</li>
         <li>{t('Live animated digital raffle wheel for fair prize draws', 'سحب إلكتروني متحرك وتفاعلي للجوائز أمام الحضور')}</li>
       </ul>
-      {link('/gathering', 'View Gathering Technical Specs ↗', 'المواصفات الفنية لـ Gathering ↗', 'btn')}
+      {link('/gathering', 'View Liqa Technical Specs ↗', 'المواصفات الفنية لـ لقاء ↗', 'btn')}
     </div>
   </div>
 </section>'''
@@ -347,7 +347,7 @@ matrix_section = f'''<section class="catalog-section wrap">
           <th>ERP360</th>
           <th>WorkTracker</th>
           <th>YourSpace</th>
-          <th>Gathering</th>
+          <th>Liqa</th>
         </tr>
       </thead>
       <tbody>

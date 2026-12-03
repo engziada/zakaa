@@ -22,7 +22,7 @@ export const projects = [
   },
   {
     "id": 4,
-    "name": "Gathering",
+    "name": "Liqa",
     "group": "products",
     "en": "Organize Arabic event journeys from registration to attendance and prize draws. Collect RSVPs and import guest lists from Excel. Track attendance and event demographics. Manage event branding, prizes and draws.",
     "ar": "تنظيم تجربة الفعاليات بالعربية من التسجيل إلى الحضور وسحب الجوائز."
