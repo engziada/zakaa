@@ -14,7 +14,7 @@ def twin(slug):
     bd=re.search(r'<body[^>]*>',h).group(0)
     t_ar=html.unescape(re.search(r'data-title-ar="([^"]*)"',bd).group(1))
     d_ar=re.search(r'data-description-ar="([^"]*)"',bd).group(1)
-    title=f'{t_ar} | Zaka2'
+    title=f'{t_ar} | ذكاء ZAKAA'
     en=f'{B}/{slug}'; ar=f'{B}/ar/{slug}'
     # visible copy: data-ar becomes the text
     n=[0]

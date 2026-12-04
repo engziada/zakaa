@@ -30,7 +30,7 @@ items = [
         ('Manage pricing rules, jobs and subscriptions.', 'إدارة قواعد التسعير والمهام والاشتراكات.'),
         ('Administration tools and Excel exports support everyday operations.', 'أدوات إدارة وتصدير إلى Excel لدعم التشغيل اليومي.')
     ]),
-    item('gathering', 'Liqa', 'لقاء', 'products', 'event', 'Organize Arabic event journeys from registration to attendance and prize draws.', 'تنظيم تجربة الفعاليات بالعربية من التسجيل إلى الحضور وسحب الجوائز.', [
+    item('gathering', 'Liqaa', 'لقاء', 'products', 'event', 'Organize Arabic event journeys from registration to attendance and prize draws.', 'تنظيم تجربة الفعاليات بالعربية من التسجيل إلى الحضور وسحب الجوائز.', [
         ('Collect RSVPs and import guest lists from Excel.', 'جمع تأكيدات الحضور واستيراد قوائم الضيوف من Excel.'),
         ('Track attendance and event demographics.', 'متابعة الحضور والإحصاءات الخاصة بالفعالية.'),
         ('Manage event branding, prizes and draws.', 'إدارة هوية الفعالية والجوائز والسحوبات.')
@@ -102,18 +102,18 @@ navs = [
     ('/projects', 'Projects', 'المشاريع')
 ]
 
-brand = '<a class="brand" href="/" aria-label="Zaka2 home"><span class="brand-art" aria-hidden="true"><svg class="wordmark wordmark-en" viewBox="190 598 680 260"><image href="/assets/brand-original.webp" width="1050" height="1050"/></svg><svg class="wordmark wordmark-ar" viewBox="190 178 680 422"><image href="/assets/brand-original.webp" width="1050" height="1050"/></svg></span></a>'
+brand = '<a class="brand" href="/" aria-label="ذكاء ZAKAA home"><span class="brand-art" aria-hidden="true"><svg class="wordmark wordmark-en" viewBox="190 598 680 260"><image href="/assets/brand-original.webp" width="1050" height="1050"/></svg><svg class="wordmark wordmark-ar" viewBox="190 178 680 422"><image href="/assets/brand-original.webp" width="1050" height="1050"/></svg></span></a>'
 header = '<header class="header"><nav class="nav wrap" aria-label="Main navigation">' + brand + '<div class="navlinks" id="navlinks">' + ''.join(link(*n, cls='') for n in navs) + '</div><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">☾</button><button class="lang" id="lang-toggle" type="button">عربي</button>' + link('/#contact', 'Let’s talk ↗', 'لنتحدث ↗', 'nav-cta') + '<button class="menu" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="navlinks" aria-expanded="false">☰</button></div></nav></header>'
 contact = '<section class="contact-band" id="contact"><div class="wrap contact-inner"><div>' + t('LET’S START WITH YOUR NEXT STEP', 'لنبدأ بخطوتك القادمة', 'p', 'eyebrow') + t('What would you like to build?', 'ماذا تريد أن تبني؟', 'h2') + t('A product, a team capability or a stronger community. Tell us what you have in mind.', 'منتج أو مهارة لفريقك أو مجتمع أكثر ترابطًا. أخبرنا بما تفكر فيه.', 'p') + '</div><div class="contact-links">' + link('https://wa.me/201026655008', 'Talk on WhatsApp ↗', 'تواصل عبر واتساب ↗', 'btn') + '<a dir="ltr" href="tel:+201026655008">+20 102 665 5008</a><a href="mailto:Hello@Zakaa-AI.net">Hello@Zakaa-AI.net</a></div></div></section>'
-footer = '<footer class="site-footer"><div class="wrap"><div class="footer-links">' + brand + link('/about', 'About Zaka2', 'عن ذكاء') + link('/services', 'Services', 'الخدمات') + link('/academy', 'Learning experiences', 'تجارب التعلم') + '<a href="mailto:Support@Zakaa-AI.net">Support@Zakaa-AI.net</a></div>' + '<p>© <span id="year"></span> Zaka2 · ' + t('Intelligence by design.', 'ذكاء يصنع الفرق.') + '</p></div></footer>'
-chat = '<button class="assistant-link" id="zakaa-chat-toggle" type="button" aria-haspopup="dialog" aria-controls="zakaa-chat-panel" aria-expanded="false"><span>Ask Zaka2</span></button>'
+footer = '<footer class="site-footer"><div class="wrap"><div class="footer-links">' + brand + link('/about', 'About ذكاء ZAKAA', 'عن ذكاء') + link('/services', 'Services', 'الخدمات') + link('/academy', 'Learning experiences', 'تجارب التعلم') + '<a href="mailto:Support@Zakaa-AI.net">Support@Zakaa-AI.net</a></div>' + '<p>© <span id="year"></span> ذكاء ZAKAA · ' + t('Intelligence by design.', 'ذكاء يصنع الفرق.') + '</p></div></footer>'
+chat = '<button class="assistant-link" id="zakaa-chat-toggle" type="button" aria-haspopup="dialog" aria-controls="zakaa-chat-panel" aria-expanded="false"><span>Ask ذكاء ZAKAA</span></button>'
 pages = []
 
 def page(slug, title, artitle, description, ardescription, body):
     head = (R / 'scripts/head-template.html').read_text(encoding='utf-8')
-    head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} | Zaka2</title>', head)
+    head = re.sub(r'<title>.*?</title>', f'<title>{esc(title)} | ذكاء ZAKAA</title>', head)
     for attr in ['name="description" id="meta-description"', 'property="og:title"', 'name="twitter:title"', 'property="og:description"', 'name="twitter:description"', 'property="og:url"']:
-        value = (title + ' | Zaka2') if 'title' in attr else ('https://zakaa-ai.net/' + slug if 'og:url' in attr else description)
+        value = (title + ' | ذكاء ZAKAA') if 'title' in attr else ('https://zakaa-ai.net/' + slug if 'og:url' in attr else description)
         head = re.sub(r'<meta ' + re.escape(attr) + r' content="[^"]*">', f'<meta {attr} content="{esc(value)}">', head)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://zakaa-ai.net/{slug}">', head)
     schema = {
@@ -122,8 +122,8 @@ def page(slug, title, artitle, description, ardescription, body):
         'name': title,
         'description': description,
         'url': 'https://zakaa-ai.net/' + slug,
-        'isPartOf': {'@type': 'WebSite', 'name': 'Zaka2', 'url': 'https://zakaa-ai.net/'},
-        'publisher': {'@type': 'Organization', 'name': 'Zaka2 / ذكاء', 'url': 'https://zakaa-ai.net/', 'telephone': '+201026655008', 'logo': 'https://zakaa-ai.net/assets/brand-original.webp'}
+        'isPartOf': {'@type': 'WebSite', 'name': 'ذكاء ZAKAA', 'url': 'https://zakaa-ai.net/'},
+        'publisher': {'@type': 'Organization', 'name': 'ذكاء ZAKAA', 'url': 'https://zakaa-ai.net/', 'telephone': '+201026655008', 'logo': 'https://zakaa-ai.net/assets/brand-original.webp'}
     }
     text = head + '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + '</script></head><body class="catalog-site" data-title-en="' + esc(title) + '" data-title-ar="' + esc(artitle) + '" data-description-en="' + esc(description) + '" data-description-ar="' + esc(ardescription) + '"><a class="skip" href="#main">' + t('Skip to content', 'تجاوز إلى المحتوى') + '</a>' + header + '<main id="main">' + body + contact + '</main>' + footer + chat + '<script src="/assets/restored-copy.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/motion.js" defer></script><script src="/assets/theme-toggle.js" defer></script><script src="/assets/chat.js" defer></script></body></html>'
     (R / (slug + '.html' if slug else 'index.html')).write_text(text, encoding='utf-8')
@@ -163,7 +163,7 @@ def bento_card(x):
         {t(x['en'], x['ar'], 'p')}
         <div class="bento-card-actions">
           {link('/' + x['slug'], 'Explore ' + x['name'] + ' ↗', 'اكتشف ' + x['arname'] + ' ↗')}
-          <a class="text-link" href="https://wa.me/201026655008?text=Hello%20Zaka2,%20I%20would%20like%20to%20discuss%20{encoded_name}" target="_blank" rel="noopener">
+          <a class="text-link" href="https://wa.me/201026655008?text=Hello%20ذكاء ZAKAA,%20I%20would%20like%20to%20discuss%20{encoded_name}" target="_blank" rel="noopener">
             {t('Consult ↗', 'استشر ↗')}
           </a>
         </div>
@@ -221,7 +221,7 @@ trust_block = f'''<section class="section profile" id="trust"><div class="wrap">
 
 support_band = '<section class="support-band wrap" id="support" aria-labelledby="support-title"><div class="support-head">' + t('SUPPORT & INFRASTRUCTURE', 'الدعم والبنية التحتية', 'p', 'eyebrow') + t('We run it. We answer when you need us.', 'نشغّلها، ونرد عليك وقت ما تحتاجنا.', 'h2').replace('<h2 class=""', '<h2 id="support-title"') + '<a class="btn support-cta" href="https://wa.me/201026655008">' + t('Message us on WhatsApp ↗', 'راسلنا على واتساب ↗') + '</a></div><div class="support-grid">' + ''.join('<article class="support-card"><span class="support-icon" aria-hidden="true">' + ic + '</span>' + t(te, ta, 'h3') + t(de, da, 'p') + '</article>' for ic, te, ta, de, da in [('☏', 'WhatsApp support, 24/7', 'دعم على واتساب ٢٤ ساعة / ٧ أيام', 'Reach our team on WhatsApp any hour, any day of the week.', 'تواصل مع فريقنا على واتساب في أي ساعة وأي يوم في الأسبوع.'), ('◈', 'Domains & hosting', 'الدومين والاستضافة', 'Domain registration and hosting for your website or app, at competitive prices.', 'تسجيل الدومين واستضافة موقعك أو تطبيقك بأسعار تنافسية.'), ('▣', 'Modern, secure databases', 'قواعد بيانات حديثة وآمنة', 'Up-to-date, secure database setup and management for your data.', 'إعداد وإدارة قواعد بيانات حديثة وآمنة لبياناتك.')]) + '</div></section>'
 home_body = hero + support_band + trust_block + bento_section
-page('', 'AI, Software & Learning', 'الذكاء الاصطناعي والبرمجيات والتعلم', 'Zaka2: AI and software services, ERP360, WorkTracker, YourSpace, Liqa and programming training in Cairo.', 'ذكاء: خدمات الذكاء الاصطناعي والبرمجيات ومنتجات ERP360 وWorkTracker وYourSpace ولقاء وتدريب البرمجة في القاهرة.', home_body)
+page('', 'AI, Software & Learning', 'الذكاء الاصطناعي والبرمجيات والتعلم', 'ذكاء ZAKAA: AI and software services, ERP360, WorkTracker, YourSpace, Liqaa and programming training in Cairo.', 'ذكاء: خدمات الذكاء الاصطناعي والبرمجيات ومنتجات ERP360 وWorkTracker وYourSpace ولقاء وتدريب البرمجة في القاهرة.', home_body)
 
 # ==============================================================================
 # ABOUT PAGE GENERATION: ALEXANDRIAN ASTROLABE CENTERPIECE
@@ -321,7 +321,7 @@ product_cards_bento = f'''<section class="catalog-section wrap">
 
     <div class="spec-box" data-slug="gathering">
       <span class="bento-badge">{t('EVENT INTELLIGENCE', 'تنظيم الفعاليات الذكية')}</span>
-      <h3>Liqa</h3>
+      <h3>Liqaa</h3>
       <p>{t('Organize Arabic event journeys from online RSVP to QR check-in, attendance analytics and live prize draws.', 'تنظيم تجربة الفعاليات بالعربية من التسجيل الإلكتروني ومسح QR إلى الإحصاءات وسحب الجوائز المباشر.')}</p>
       <ul class="spec-list">
         <li>{t('Branded Arabic registration pages with custom form fields', 'صفحات تسجيل بهوية الفعالية ونماذج مخصصة بالعربية')}</li>
@@ -329,7 +329,7 @@ product_cards_bento = f'''<section class="catalog-section wrap">
         <li>{t('Fast check-in scanner via smartphone camera', 'مسح وتأكيد الحضور السريع عبر كاميرا الهاتف')}</li>
         <li>{t('Live animated digital raffle wheel for fair prize draws', 'سحب إلكتروني متحرك وتفاعلي للجوائز أمام الحضور')}</li>
       </ul>
-      {link('/gathering', 'View Liqa Technical Specs ↗', 'المواصفات الفنية لـ لقاء ↗', 'btn')}
+      {link('/gathering', 'View Liqaa Technical Specs ↗', 'المواصفات الفنية لـ لقاء ↗', 'btn')}
     </div>
   </div>
 </section>'''
@@ -347,7 +347,7 @@ matrix_section = f'''<section class="catalog-section wrap">
           <th>ERP360</th>
           <th>WorkTracker</th>
           <th>YourSpace</th>
-          <th>Liqa</th>
+          <th>Liqaa</th>
         </tr>
       </thead>
       <tbody>
@@ -492,7 +492,7 @@ for x in items + services:
     body += f'<section class="catalog-section wrap detail-layout"><div class="detail-art"><img src="/assets/illustrations/{x["visual"]}.svg" alt="" width="640" height="400"><small>' + t('Illustration of the concept.', 'رسم توضيحي للفكرة.') + '</small></div><div>'
     if x.get('status'):
         body += t(*x['status'], 'p', 'status')
-    body += t('A closer look', 'نظرة أقرب', 'h2') + '<ul class="feature-list">' + ''.join(t(a, b, 'li') for a, b in x['points']) + '</ul>' + link('https://wa.me/201026655008?text=' + urllib.parse.quote('Hello Zaka2, I would like to discuss ' + x['name']), 'Discuss ' + x['name'] + ' ↗', 'تواصل بشأن ' + x['arname'] + ' ↗', 'btn') + '</div></section>'
+    body += t('A closer look', 'نظرة أقرب', 'h2') + '<ul class="feature-list">' + ''.join(t(a, b, 'li') for a, b in x['points']) + '</ul>' + link('https://wa.me/201026655008?text=' + urllib.parse.quote('Hello ذكاء ZAKAA, I would like to discuss ' + x['name']), 'Discuss ' + x['name'] + ' ↗', 'تواصل بشأن ' + x['arname'] + ' ↗', 'btn') + '</div></section>'
     if x['slug'] == 'madinaty-ai':
         body += block('For residential communities', 'للمجتمعات السكنية', 'A shared umbrella for resident services, local commerce and community management.', 'مظلة موحدة لخدمات السكان والتجارة المحلية وإدارة المجتمع.', link('https://madinatyai.com', 'Visit Madinaty AI ↗', 'زيارة مدينتي AI ↗', 'btn'))
     body += '<div class="wrap back-link">' + link('/' + x['group'], 'Explore more ↗', 'اكتشف المزيد ↗') + '</div>'

@@ -1,0 +1,27 @@
+# ذكاء ZAKAA — zakaa-ai.net
+
+> Egyptian software company based in Cairo. Builds Arabic-first operational software for retail, workforce, spaces, events and residential communities, plus AI and custom software services. Packages and prices are published on the site in Egyptian pounds (EGP), excluding VAT. AutoStop is a free community initiative.
+
+Brand: the company is written "ذكاء ZAKAA" in Arabic and English. Older spellings Zaka2, Zaka and ZAKAA refer to the same company. Contact: WhatsApp +20 102 665 5008, Hello@Zakaa-AI.net.
+
+## Products
+
+- [ERP360](https://zakaa-ai.net/erp360): sales, inventory and accounting for retail, restaurants and service businesses. Cloud subscription or on-premise licence. Arabic interface. From EGP 2,400 per month. Electronic invoicing is under construction, not available yet.
+- [WorkTracker](https://zakaa-ai.net/worktracker): Windows activity agent with an Arabic admin dashboard for workforce analytics. Consent-first, no screenshots by default. Cloud or on-premise server. From EGP 149 per device per month.
+- [YourSpace](https://zakaa-ai.net/yourspace): bookings, packages, memberships and subscriptions for institutes, clubs and co-working spaces. Arabic interface. From EGP 2,900 per month.
+- [Liqaa](https://zakaa-ai.net/gathering): Arabic event registration, QR badges by WhatsApp, camera check-in, attendance reports and live prize draws. From EGP 9,900 per event.
+- [AutoStop](https://zakaa-ai.net/autostop): a free community carpool initiative for residential compounds in Egypt, with verified residents and no commission per ride. Free for communities and residents; no subscription.
+
+## Prices
+
+All published starting prices, packages and market comparisons: https://zakaa-ai.net/pricing
+
+## Services
+
+AI and intelligent software, websites and e-commerce, business resilience consulting, and academy workshops in Cairo: https://zakaa-ai.net/services
+
+## Buying notes
+
+- Prices are monthly unless a product page says otherwise, in EGP, excluding VAT. Annual billing costs ten months.
+- There is no free trial or demo link. The demo is by contact only, runs for 7 days by arrangement, and is set up on the customer's own data.
+- Support is in Arabic over WhatsApp and email, Cairo hours.

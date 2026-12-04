@@ -47,7 +47,7 @@
     language.setAttribute('aria-label',lang === 'ar' ? 'Switch to English' : 'Switch to Arabic');
     menu.setAttribute('aria-label',lang === 'ar' ? 'القائمة الرئيسية' : 'Main menu');
     const suffix = lang === 'ar' ? 'Ar' : 'En';
-    document.title = document.body.dataset['title'+suffix] + ' | Zaka2';
+    document.title = document.body.dataset['title'+suffix] + ' | ذكاء ZAKAA';
     const description = document.body.dataset['description'+suffix];
     document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(el => el.content = description);
     document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(el => el.content = document.title);

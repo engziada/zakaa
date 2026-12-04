@@ -40,9 +40,9 @@ function jsonResponse(body, status = 200) {
 
 const portfolioContent = projects.map((project) => `${project.name}: ${project.en}`).join("\n");
 
-const siteContent = `Zaka2 / ذكاء. Website https://zakaa-ai.net.
+const siteContent = `ذكاء ZAKAA. Website https://zakaa-ai.net.
 Services: AI and custom software; workflow automation, integrations, reporting and customer support; websites and e-commerce storefront design; business operations consulting, crisis management and business continuity.
-Products: ERP360, WorkTracker, YourSpace and Liqa. Configuration and implementation are scoped with the client. ERP360 supports customization and additional modules.
+Products: ERP360, WorkTracker, YourSpace and Liqaa. Configuration and implementation are scoped with the client. ERP360 supports customization and additional modules.
 Academy & Learning Experiences: AI workshops for educators/lecturers, children and youth; programming and AI training for adults, employees and executives; leadership and soft skills, crisis and continuity exercises. Learning experiences include Kids AI Academy, Little Explorer and Family Games.
 Community initiatives: Madinaty AI for residential communities groups its administration, life, kitchen and delivery portals. AutoStop is an in-development community carpool application, not a production-ready transport marketplace. Loqma / لقمة is a home-kitchen initiative: only its general concept is confirmed, do not invent operational features or launch readiness.
 Separate projects: Souk El Kanto and Masar are in development; EduFlow is a blueprint and prototypes. These are not part of the ready-made product catalogue.
