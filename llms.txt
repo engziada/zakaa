@@ -16,6 +16,11 @@ Brand: the company is written "ذكاء ZAKAA" in Arabic and English. Older spel
 
 All published starting prices, packages and market comparisons: https://zakaa-ai.net/pricing
 
+## Comparisons
+
+- [Employee monitoring with an Arabic interface](https://zakaa-ai.net/employee-monitoring-arabic-interface): WorkTracker against Insightful, ActivTrak, Hubstaff and Teramind, with each published price and where it is stated (prices read 4 December 2026). Arabic: https://zakaa-ai.net/ar/employee-monitoring-arabic-interface
+- [Event registration in Egypt with published prices](https://zakaa-ai.net/event-registration-egypt-prices): Liqaa against Hadath, Tick8 / Sara Events and Eventbrite, with what each one publishes. Arabic: https://zakaa-ai.net/ar/event-registration-egypt-prices
+
 ## Services
 
 AI and intelligent software, websites and e-commerce, business resilience consulting, and academy workshops in Cairo: https://zakaa-ai.net/services
