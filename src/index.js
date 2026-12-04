@@ -13,6 +13,17 @@ export default {
       return Response.redirect(url, 301);
     }
 
+    // Serve the Google Search Console verification file directly: the assets
+    // handler rewrites *.html paths with a 307, which breaks the file check.
+    if (url.pathname === "/googleb1ff1a6eb8d3e7af.html") {
+      return new Response("google-site-verification: googleb1ff1a6eb8d3e7af.html\n", {
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "public, max-age=3600",
+        },
+      });
+    }
+
     const legacyRoutes = ["/index_old", "/index_old2", "/index_old3", "/zakaa-portfolio-selected"];
     const legacyPath = url.pathname.replace(/\.html$/, "");
     if (legacyRoutes.includes(legacyPath)) {

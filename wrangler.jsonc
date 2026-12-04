@@ -6,6 +6,7 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": [
+      "/googleb1ff1a6eb8d3e7af.html",
       "/api/*",
       "/index.html",
       "/ar",
