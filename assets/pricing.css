@@ -10,7 +10,7 @@ html[data-theme="dark"] .price-from{color:var(--copper-radiant)}
 .plain-list li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}
 .plain-list.check li{padding-inline-start:24px;position:relative}
 .plain-list.check li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--copper);font-weight:700}
-.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+.price-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}
 .price-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:22px 20px;background:var(--white)}
 .price-card.featured{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}
 .price-card h3{margin:0 0 4px;font-size:16px;letter-spacing:.01em}
