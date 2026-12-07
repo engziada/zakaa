@@ -6,7 +6,7 @@ Brand: the company is written "ذكاء ZAKAA" in Arabic and English. Older spel
 
 ## Products
 
-- [ERP360](https://zakaa-ai.net/erp360): sales, inventory and accounting for retail, restaurants and service businesses. Cloud subscription or on-premise licence. Arabic interface. From EGP 2,400 per month. Electronic invoicing is under construction, not available yet.
+- [ERP360](https://zakaa-ai.net/erp360): sales, inventory and accounting for retail, restaurants and service businesses. Cloud subscription or on-premise licence. Arabic interface. From EGP 649 per month, with a free 60-day plan. Electronic invoicing is under construction, not available yet.
 - [WorkTracker](https://zakaa-ai.net/worktracker): Windows activity agent with an Arabic admin dashboard for workforce analytics. Consent-first, no screenshots by default. Cloud or on-premise server. From EGP 149 per device per month.
 - [YourSpace](https://zakaa-ai.net/yourspace): bookings, packages, memberships and subscriptions for institutes, clubs and co-working spaces. Arabic interface. From EGP 2,900 per month.
 - [Liqaa](https://zakaa-ai.net/gathering): Arabic event registration, QR badges by WhatsApp, camera check-in, attendance reports and live prize draws. From EGP 9,900 per event.
