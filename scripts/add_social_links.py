@@ -6,7 +6,6 @@ R = Path(__file__).resolve().parents[1]
 SOCIALS = [
     ("YouTube", "https://www.youtube.com/@ZAKAA-AI-Net"),
     ("TikTok", "https://www.tiktok.com/@zakaa.tech"),
-    ("Instagram", "https://www.instagram.com/zakaa.ai.net2026/"),
     ("LinkedIn", "https://www.linkedin.com/in/muhammad-ziada-ba6a75450"),
 ]
 LINKS = "".join(
