@@ -78,14 +78,15 @@ P["erp360"] = dict(
         ),
         dict(
             name=F("On-premise licence", "ترخيص محلي"),
-            price=F("From EGP 180,000", "من 180,000 ج.م"),
+            price=F("From EGP 120,000", "من 120,000 ج.م"),
             per=F("one-time licence", "ترخيص لمرة واحدة"),
-            annual=F("Support and updates: EGP 36,000 per year (20%)", "الدعم والتحديثات: 36,000 ج.م سنويًا (20%)"),
+            annual=F("Support and updates: EGP 24,000 per year (20%)", "الدعم والتحديثات: 24,000 ج.م سنويًا (20%)"),
             features=[
                 F("Up to 10 users on your own server", "حتى 10 مستخدمين على سيرفرك"),
                 F("Works fully offline, air-gapped", "يعمل بدون إنترنت ومعزول"),
                 F("12 months of updates included", "12 شهر تحديثات مشمولة"),
-                F("Installation and training: EGP 20,000", "التركيب والتدريب: 20,000 ج.م"),
+                F("Installation and training: EGP 20,000 (first time)", "التركيب والتدريب: 20,000 ج.م (أول مرة)"),
+                F("Large licence, multi-branch or manufacturing: EGP 180,000 (support and updates EGP 36,000 per year)", "رخصة كبيرة، فروع متعددة أو تصنيع: 180,000 ج.م (الدعم والتحديثات 36,000 ج.م سنويًا)"),
             ],
         ),
     ],
