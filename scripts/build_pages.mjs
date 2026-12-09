@@ -102,7 +102,7 @@ function withBase(base, href) {
 /** Turn one page's front matter into the values the partials need. */
 export function buildContext(front, site) {
   const labels = front.labels === 'ar' ? 'ar' : 'en';
-  const brand = front.brand || site.brand;
+  const brand = site.brand;
   const base = front.base ?? '';
   const overrides = front.overrides || {};
 
@@ -115,41 +115,16 @@ export function buildContext(front, site) {
     active: '',
   }));
 
-  if (front.layout === 'legacy') {
-    return {
-      lang: front.lang,
-      dir: front.dir,
-      theme: front.theme,
-      bodyAttrs: front.bodyAttrs || '',
-      brand,
-      brandLabel: front.brandLabel || brand,
-      navLabel: front.navLabel,
-      themeLabel: front.themeLabel,
-      menuLabel: front.menuLabel,
-      skipLabel: front.skipLabel,
-      ctaHref: front.cta ?? front.ctaHref,
-      ctaLabel: front.ctaLabel,
-      home: front.home,
-      langToggle: front.langToggle,
-      navLinks: navLinks.map((link) => ({ href: link.href, label: link.ar })),
-      footerLinks: front.footerLinks,
-      email: front.email,
-      tagline: front.tagline,
-      socials: site.socials,
-    };
-  }
-
   const footerKeys = front.footerLinks || site.footer.defaultLinks;
   const footerLinks = footerKeys.map((key) => {
     const item = site.footer.links[key];
     if (!item) throw new Error(`unknown footer link key "${key}"`);
-    const label = (front.labelOverrides && front.labelOverrides[key]) || item;
     return {
       key,
       href: overrides[key] ?? withBase(base, item.href),
-      en: label.en,
-      ar: label.ar,
-      label: label[labels],
+      en: item.en,
+      ar: item.ar,
+      label: item[labels],
     };
   });
 
@@ -165,7 +140,6 @@ export function buildContext(front, site) {
     ctaHref: front.cta,
     ctaLabel: site.cta[labels],
     home: front.home,
-    footerHome: front.footerHome || '/',
     langToggle: front.langToggle,
     navLinks,
     footerLinks,
@@ -177,9 +151,8 @@ export function buildContext(front, site) {
 
 export function renderPage(page, site) {
   const ctx = buildContext(page.front, site);
-  const legacy = page.front.layout === 'legacy';
-  const headerTpl = readTemplate(join(SITE_DIR, 'partials', legacy ? 'legacy-header.html' : 'site-header.html'));
-  const footerTpl = readTemplate(join(SITE_DIR, 'partials', legacy ? 'legacy-footer.html' : 'site-footer.html'));
+  const headerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-header.html'));
+  const footerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-footer.html'));
   // the layout keeps its single trailing newline: the built pages end with one
   const layoutTpl = readText(join(SITE_DIR, 'layouts', 'page.html')).replace(/\n+$/, '\n');
 

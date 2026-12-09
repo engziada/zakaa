@@ -1,6 +1,5 @@
 {
   "brand": "ذكاء ZAKAA",
-  "brandAr": "ذكاء ZAKAA",
   "navLabel": "Main navigation",
   "nav": [
     {
@@ -59,6 +58,7 @@
       "about",
       "services",
       "pricing",
+      "products",
       "academy"
     ],
     "links": {
