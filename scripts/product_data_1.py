@@ -86,7 +86,7 @@ P["erp360"] = dict(
                 F("Works fully offline, air-gapped", "يعمل بدون إنترنت ومعزول"),
                 F("12 months of updates included", "12 شهر تحديثات مشمولة"),
                 F("Installation and training: EGP 20,000 (first time)", "التركيب والتدريب: 20,000 ج.م (أول مرة)"),
-                F("Large licence, multi-branch or manufacturing: EGP 180,000 (support and updates EGP 36,000 per year)", "رخصة كبيرة، فروع متعددة أو تصنيع: 180,000 ج.م (الدعم والتحديثات 36,000 ج.م سنويًا)"),
+                F("Large licence, multi-branch or manufacturing: EGP 180,000, support and updates EGP 36,000 per year (20%)", "رخصة كبيرة، فروع متعددة أو تصنيع: 180,000 ج.م، والدعم والتحديثات 36,000 ج.م سنويًا (20%)"),
             ],
         ),
     ],
