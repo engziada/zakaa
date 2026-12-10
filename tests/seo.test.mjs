@@ -161,3 +161,130 @@ test('English priority pages return to the English homepage', async () => {
     assert.ok(header.includes('href="/en/#contact"'), `${file}: English contact link missing`);
   }
 });
+
+// ---- site-wide findability checks (robots, identity graph, social cards, sitemap, llms.txt)
+
+const ROOT = new URL('../', import.meta.url);
+
+async function pagePaths() {
+  const { readdirSync, statSync } = await import('node:fs');
+  const { join, relative, sep } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const pagesDir = fileURLToPath(new URL('../src/site/pages', import.meta.url));
+  const walk = dir => readdirSync(dir).sort().flatMap(entry => {
+    const full = join(dir, entry);
+    return statSync(full).isDirectory() ? walk(full) : entry.endsWith('.html') ? [full] : [];
+  });
+  return walk(pagesDir).map(file => relative(pagesDir, file).split(sep).join('/'));
+}
+
+function urlFor(page) {
+  if (page === 'index.html') return 'https://zakaa-ai.net/';
+  if (page === 'en/index.html') return 'https://zakaa-ai.net/en/';
+  return `https://zakaa-ai.net/${page.replace(/\.html$/, '')}`;
+}
+
+async function readPage(page) {
+  return readFile(new URL(page, ROOT), 'utf8');
+}
+
+function ldBlocks(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+}
+
+test('robots.txt allows the search engines and AI crawlers and points at the sitemap', async () => {
+  const robots = await readFile(new URL('../robots.txt', import.meta.url), 'utf8');
+  for (const agent of ['Googlebot', 'Bingbot', 'Applebot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+    assert.match(robots, new RegExp(`^User-agent: ${agent}$`, 'm'), `robots.txt: ${agent} missing`);
+  }
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Sitemap: https:\/\/zakaa-ai\.net\/sitemap\.xml$/m);
+  assert.doesNotMatch(robots, /^Disallow: \/\S/m, 'robots.txt blocks a path');
+});
+
+test('every page carries one Organization and one WebSite identity', async () => {
+  const orgSameAs = [
+    'https://www.linkedin.com/company/zakaa-ai/',
+    'https://www.youtube.com/@ZAKAA-AI-Net',
+    'https://www.tiktok.com/@zakaa.tech',
+  ];
+  for (const page of await pagePaths()) {
+    const html = await readPage(page);
+    const lang = html.match(/<html lang="([a-z]{2})"/)[1];
+    const nodes = ldBlocks(html).map(block => block['@graph'] || [block]).flat();
+    const orgs = nodes.filter(node => node['@type'] === 'Organization' && node['@id'] === 'https://zakaa-ai.net/#organization');
+    assert.equal(orgs.length, 1, `${page}: expected one #organization node, found ${orgs.length}`);
+    for (const link of orgSameAs) assert.ok(orgs[0].sameAs.includes(link), `${page}: Organization sameAs missing ${link}`);
+    assert.ok(orgs[0].logo, `${page}: Organization logo missing`);
+
+    const sites = nodes.filter(node => node['@type'] === 'WebSite' && node['@id'] === 'https://zakaa-ai.net/#website');
+    assert.equal(sites.length, 1, `${page}: expected one #website node, found ${sites.length}`);
+
+    const webPages = nodes.filter(node => node['@type'] === 'WebPage');
+    assert.equal(webPages.length, 1, `${page}: expected one WebPage node`);
+    assert.deepEqual(webPages[0].publisher, { '@id': 'https://zakaa-ai.net/#organization' }, page);
+    assert.deepEqual(webPages[0].isPartOf, { '@id': 'https://zakaa-ai.net/#website' }, page);
+    assert.equal(webPages[0].inLanguage, lang, `${page}: WebPage inLanguage`);
+  }
+});
+
+test('every page has a title, a unique description and a 1200x630 social card', async () => {
+  const seenTitles = new Map();
+  const seenDescriptions = new Map();
+  for (const page of await pagePaths()) {
+    const html = await readPage(page);
+    const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim();
+    assert.ok(title, `${page}: title missing`);
+    assert.ok(title.length <= 70, `${page}: title is ${title.length} characters`);
+    const description = html.match(/<meta name="description"[^>]*content="([^"]+)"/)?.[1];
+    assert.ok(description, `${page}: description missing`);
+    assert.ok(description.length >= 70 && description.length <= 165, `${page}: description is ${description.length} characters`);
+
+    assert.ok(!seenTitles.has(title), `${page}: title repeats ${seenTitles.get(title)}`);
+    seenTitles.set(title, page);
+    assert.ok(!seenDescriptions.has(description), `${page}: description repeats ${seenDescriptions.get(description)}`);
+    seenDescriptions.set(description, page);
+
+    for (const [tag, attr] of [['og:image', 'property'], ['twitter:image', 'name']]) {
+      const value = html.match(new RegExp(`<meta ${attr}="${tag}" content="([^"]+)"`))?.[1];
+      assert.equal(value, 'https://zakaa-ai.net/og-cover.png', `${page}: ${tag}`);
+    }
+    assert.match(html, /<meta property="og:image:width" content="1200">/, page);
+    assert.match(html, /<meta property="og:image:height" content="630">/, page);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, page);
+    assert.match(html, /<meta property="og:title" content="[^"]+">/, page);
+    assert.match(html, /<meta property="og:description" content="[^"]+">/, page);
+  }
+});
+
+test('the sitemap lists exactly the built pages', async () => {
+  const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort();
+  const built = (await pagePaths()).map(urlFor).sort();
+  assert.deepEqual(listed, built);
+  for (const block of sitemap.match(/<url>[\s\S]*?<\/url>/g)) {
+    const loc = block.match(/<loc>(.*?)<\/loc>/)[1];
+    const alternates = [...block.matchAll(/hreflang="([\w-]+)" href="(.*?)"/g)].map(m => m[2]);
+    assert.ok(alternates.includes(loc), `${loc}: no self alternate`);
+    assert.match(block, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, loc);
+  }
+});
+
+test('llms.txt describes the company, the products and the Arabic pages', async () => {
+  const llms = await readFile(new URL('../llms.txt', import.meta.url), 'utf8');
+  assert.match(llms, /^# /m);
+  assert.match(llms, /^> /m);
+  for (const url of [
+    'https://zakaa-ai.net/erp360',
+    'https://zakaa-ai.net/worktracker',
+    'https://zakaa-ai.net/yourspace',
+    'https://zakaa-ai.net/gathering',
+    'https://zakaa-ai.net/pricing',
+    'https://zakaa-ai.net/ar/erp360',
+    'https://zakaa-ai.net/ar/pricing',
+  ]) {
+    assert.ok(llms.includes(url), `llms.txt: ${url} missing`);
+  }
+  assert.match(llms, /## بالعربي/);
+  assert.match(llms, /[\u0600-\u06FF]{10,}/);
+});
