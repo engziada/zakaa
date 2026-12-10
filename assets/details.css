@@ -138,3 +138,10 @@ html[dir='rtl'] .do-row h4, html[dir='rtl'] .why h4 { font-family: 'Tajawal', sa
 @media(max-width:1050px){.offering-grid{grid-template-columns:1fr}.offering-card>img{height:160px}.do-row:nth-child(n){grid-column:span 3}}
 @media(max-width:720px){.solution-routes,.product-grid{grid-template-columns:1fr}.do-row:nth-child(n){grid-column:1}.route-card,.product-copy{padding:25px}.product-card>img{height:210px}}
 @media(prefers-reduced-motion:reduce){.route-card{transition:none}.route-card:hover{transform:none}}
+
+/* ---- real product screen ---- */
+.product-screen{margin:0 auto;max-width:900px;padding:10px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.product-screen img{display:block;width:100%;height:auto;border-radius:8px}
+.product-screen figcaption{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.product-screen[hidden]{display:none}
+@media(max-width:720px){.product-screen{padding:8px}}
