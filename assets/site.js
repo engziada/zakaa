@@ -1,6 +1,6 @@
 (() => {
   // Site version: v1.<number of the latest merged PR>. Bump this one line with every merged PR.
-  const SITE_VERSION = '1.18';
+  const SITE_VERSION = '1.27';
   const footer = document.querySelector('footer');
   if (!footer) return;
   const tag = document.createElement('small');
@@ -15,7 +15,7 @@
   const menu = document.getElementById('menu-toggle');
   const links = document.getElementById('navlinks');
   const language = document.getElementById('lang-toggle');
-  const englishPaths = new Set(['/about', '/services', '/products', '/initiatives', '/projects', '/ai-software', '/erp360', '/academy', '/worktracker', '/yourspace', '/gathering', '/madinaty-ai', '/autostop', '/loqma', '/eduflow', '/masar', '/souk-el-kanto', '/consulting', '/websites-ecommerce']);
+  const englishPaths = new Set(['/about', '/how-we-work', '/retail', '/services', '/products', '/initiatives', '/projects', '/ai-software', '/erp360', '/academy', '/worktracker', '/yourspace', '/gathering', '/madinaty-ai', '/autostop', '/loqma', '/eduflow', '/masar', '/souk-el-kanto', '/consulting', '/websites-ecommerce']);
   function closeMenu() { links.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }
   function setLanguage(lang) {
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';

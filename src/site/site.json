@@ -3,16 +3,16 @@
   "navLabel": "Main navigation",
   "nav": [
     {
-      "key": "home",
-      "href": "/",
-      "en": "Home",
-      "ar": "الرئيسية"
+      "key": "products",
+      "href": "/products",
+      "en": "Products",
+      "ar": "المنتجات"
     },
     {
-      "key": "about",
-      "href": "/about",
-      "en": "About us",
-      "ar": "من نحن"
+      "key": "pricing",
+      "href": "/pricing",
+      "en": "Prices",
+      "ar": "الأسعار"
     },
     {
       "key": "services",
@@ -21,28 +21,16 @@
       "ar": "الخدمات"
     },
     {
-      "key": "products",
-      "href": "/products",
-      "en": "Products",
-      "ar": "المنتجات"
-    },
-    {
       "key": "academy",
       "href": "/academy",
       "en": "Academy",
       "ar": "الأكاديمية"
     },
     {
-      "key": "initiatives",
-      "href": "/initiatives",
-      "en": "Initiatives",
-      "ar": "المبادرات"
-    },
-    {
-      "key": "projects",
-      "href": "/projects",
-      "en": "Projects",
-      "ar": "المشاريع"
+      "key": "about",
+      "href": "/about",
+      "en": "About us",
+      "ar": "من نحن"
     }
   ],
   "cta": {
@@ -59,7 +47,9 @@
       "services",
       "pricing",
       "products",
-      "academy"
+      "academy",
+      "initiatives",
+      "projects"
     ],
     "links": {
       "about": {
@@ -86,6 +76,16 @@
         "href": "/academy",
         "en": "Learning experiences",
         "ar": "تجارب التعلم"
+      },
+      "initiatives": {
+        "href": "/initiatives",
+        "en": "Initiatives",
+        "ar": "المبادرات"
+      },
+      "projects": {
+        "href": "/projects",
+        "en": "Projects",
+        "ar": "المشاريع"
       }
     },
     "email": "Support@Zakaa-AI.net",

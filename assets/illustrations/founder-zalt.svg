@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Illustrated portrait">
+  <defs>
+    <clipPath id="c2"><circle cx="120" cy="120" r="120"/></clipPath>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E4DA"/><stop offset="1" stop-color="#CFC6B6"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#c2)">
+    <rect width="240" height="240" fill="url(#bg2)"/>
+    <circle cx="120" cy="104" r="86" fill="#E5B25D" opacity=".18"/>
+    <path d="M120 158c34 0 62 22 68 52v30H52v-30c6-30 34-52 68-52Z" fill="#3A2A20"/>
+    <path d="M120 158c8 0 15 1 22 3l-22 26-22-26c7-2 14-3 22-3Z" fill="#E5B25D"/>
+    <path d="M104 132h32v26c0 9-7 16-16 16s-16-7-16-16v-26Z" fill="#C99368"/>
+    <ellipse cx="120" cy="100" rx="40" ry="45" fill="#D9A374"/>
+    <ellipse cx="80" cy="102" rx="7" ry="10" fill="#C99368"/>
+    <ellipse cx="160" cy="102" rx="7" ry="10" fill="#C99368"/>
+    <!-- hair: fuller, slight side part -->
+    <path d="M78 96c0-30 19-46 42-46s42 16 42 46c-4-10-10-14-18-16-10-3-18-2-26-6-8 4-16 5-24 8-8 2-14 6-16 14Z" fill="#241B16"/>
+    <path d="M100 96h14M126 96h14" stroke="#241B16" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="107" cy="108" r="4" fill="#241B16"/>
+    <circle cx="133" cy="108" r="4" fill="#241B16"/>
+    <path d="M120 110v12h-6" stroke="#B9825A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M108 134c7 6 17 6 24 0" stroke="#8E5B3C" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

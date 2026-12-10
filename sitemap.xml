@@ -336,4 +336,32 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/dalili"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/dalili"/>
   </url>
+  <url>
+    <loc>https://zakaa-ai.net/how-we-work</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/how-we-work"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/how-we-work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/how-we-work"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/how-we-work</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/how-we-work"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/how-we-work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/how-we-work"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/retail</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/retail"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/retail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/retail"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/retail</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/retail"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/retail"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/retail"/>
+  </url>
 </urlset>
