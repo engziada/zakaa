@@ -288,3 +288,42 @@ test('llms.txt describes the company, the products and the Arabic pages', async 
   assert.match(llms, /## بالعربي/);
   assert.match(llms, /[\u0600-\u06FF]{10,}/);
 });
+
+// ---- search engine ownership files
+
+// BingSiteAuth.xml is the key for the account that owns zakaa-ai.net in Bing
+// Webmaster Tools. It was already wrong once: the file in the repository, and
+// the one the site served, belonged to an older account, so verifying the new
+// one would have failed. Its exact bytes are pinned here, which means changing
+// it has to be a deliberate edit made together with the account it belongs to.
+const BING_SHA256 = 'a3bfe881f960b5ca5765dc6710d4fedd9818e0bdafb9ee3a60e41c3df5aebbf4';
+const BING_TEXT = '<?xml version="1.0"?>\n<users>\n\t<user>AF065B2206FB0FF7C08AC76A502BD7E0</user>\n</users>';
+
+test('BingSiteAuth.xml is exactly the file Bing Webmaster Tools issued', async () => {
+  const { createHash } = await import('node:crypto');
+  const bytes = await readFile(new URL('../BingSiteAuth.xml', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), BING_SHA256);
+  assert.equal(bytes.toString('utf8'), BING_TEXT);
+  assert.equal(bytes.length, 85, 'the file changed size');
+  assert.notEqual(bytes[0], 0xef, 'the file starts with a byte order mark');
+  assert.ok(!bytes.toString('utf8').endsWith('\n'), 'the file gained a trailing newline');
+});
+
+test('the Google verification file is the token for its own filename', async () => {
+  const text = await readFile(new URL('../googleb1ff1a6eb8d3e7af.html', import.meta.url), 'utf8');
+  assert.equal(text.trim(), 'google-site-verification: googleb1ff1a6eb8d3e7af.html');
+});
+
+// The site serves these files straight from the repository, so after a deploy
+// they must match byte for byte. It cannot run on every build: the live site is
+// one deploy behind on every pull request, and this suite has to pass offline.
+// Run it after a deploy with `npm run test:live`.
+test('the deployed verification files match the repository', { skip: process.env.CHECK_LIVE_VERIFICATION !== '1' }, async () => {
+  for (const file of ['BingSiteAuth.xml', 'googleb1ff1a6eb8d3e7af.html']) {
+    const local = await readFile(new URL(`../${file}`, import.meta.url));
+    const response = await fetch(`https://zakaa-ai.net/${file}`);
+    assert.equal(response.status, 200, `${file}: the site returned ${response.status}`);
+    const live = Buffer.from(await response.arrayBuffer());
+    assert.ok(live.equals(local), `${file}: the site serves different bytes from the repository`);
+  }
+});
