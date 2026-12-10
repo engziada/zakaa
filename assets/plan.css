@@ -216,3 +216,23 @@ html[dir="rtl"] .quote .quote-name { letter-spacing: 0; font-size: 14px; }
   .quote.is-feature { grid-column: span 1; }
   .quote { padding: 20px; }
 }
+
+/* ---- guarantee band (how we work) ---- */
+.guarantee-band {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--lime);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 26px 30px;
+}
+.guarantee-band .eyebrow { margin: 0 0 10px; }
+.guarantee-line {
+  margin: 0;
+  font-size: clamp(19px, 2.1vw, 25px);
+  line-height: 1.65;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .guarantee-band { padding: 22px 20px; }
+  .guarantee-line { font-size: 18px; }
+}
