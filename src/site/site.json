@@ -1,0 +1,115 @@
+{
+  "brand": "ذكاء ZAKAA",
+  "navLabel": "Main navigation",
+  "nav": [
+    {
+      "key": "home",
+      "href": "/",
+      "en": "Home",
+      "ar": "الرئيسية"
+    },
+    {
+      "key": "about",
+      "href": "/about",
+      "en": "About us",
+      "ar": "من نحن"
+    },
+    {
+      "key": "services",
+      "href": "/services",
+      "en": "Services",
+      "ar": "الخدمات"
+    },
+    {
+      "key": "products",
+      "href": "/products",
+      "en": "Products",
+      "ar": "المنتجات"
+    },
+    {
+      "key": "academy",
+      "href": "/academy",
+      "en": "Academy",
+      "ar": "الأكاديمية"
+    },
+    {
+      "key": "initiatives",
+      "href": "/initiatives",
+      "en": "Initiatives",
+      "ar": "المبادرات"
+    },
+    {
+      "key": "projects",
+      "href": "/projects",
+      "en": "Projects",
+      "ar": "المشاريع"
+    }
+  ],
+  "cta": {
+    "en": "Let’s talk ↗",
+    "ar": "لنتحدث ↗"
+  },
+  "skip": {
+    "en": "Skip to content",
+    "ar": "تجاوز إلى المحتوى"
+  },
+  "footer": {
+    "defaultLinks": [
+      "about",
+      "services",
+      "pricing",
+      "products",
+      "academy"
+    ],
+    "links": {
+      "about": {
+        "href": "/about",
+        "en": "About us",
+        "ar": "عن ذكاء"
+      },
+      "services": {
+        "href": "/services",
+        "en": "Services",
+        "ar": "الخدمات"
+      },
+      "products": {
+        "href": "/products",
+        "en": "Products",
+        "ar": "المنتجات"
+      },
+      "pricing": {
+        "href": "/pricing",
+        "en": "Prices",
+        "ar": "الأسعار"
+      },
+      "academy": {
+        "href": "/academy",
+        "en": "Learning experiences",
+        "ar": "تجارب التعلم"
+      }
+    },
+    "email": "Support@Zakaa-AI.net",
+    "tagline": {
+      "en": "Intelligence by design.",
+      "ar": "ذكاء يصنع الفرق."
+    }
+  },
+  "socials": [
+    {
+      "label": "LinkedIn Company",
+      "href": "https://www.linkedin.com/company/zakaa-ai/"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@ZAKAA-AI-Net"
+    },
+    {
+      "label": "TikTok",
+      "href": "https://www.tiktok.com/@zakaa.tech"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/muhammad-ziada-ba6a75450"
+    }
+  ]
+}

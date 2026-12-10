@@ -5,6 +5,8 @@ node_modules
 Docs
 src
 wrangler.jsonc
+package.json
+package-lock.json
 .assetsignore
 zakaa_landing*.html
 _rmtest.txt
