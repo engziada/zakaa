@@ -1,0 +1,238 @@
+/* December 2026 website plan: homepage structure, product strip, sector cards,
+   the real-screen slot, the price table, the how-we-work steps and the founders.
+   Colours come from the theme variables, so these blocks follow dark and light. */
+
+/* ---- hero with one real product screen ---- */
+.plan-hero .hero-desc { max-width: 560px; }
+.plan-hero .hero-buttons { margin-top: 26px; }
+.screen-slot {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+}
+.screen-slot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.screen-slot figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.screen-slot figcaption a { text-decoration: underline; text-underline-offset: 4px; }
+.screen-slot[hidden] { display: none; }
+.hero-grid:has(.screen-slot[hidden]) { grid-template-columns: 1fr; }
+
+/* ---- product strip ---- */
+.strip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.strip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  transition: transform .2s, border-color .2s;
+}
+.strip-card:hover { transform: translateY(-3px); border-color: var(--lime); }
+.strip-card .strip-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html[dir="rtl"] .strip-card .strip-kicker { letter-spacing: 0; }
+.strip-card h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.strip-card p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+.strip-price { margin-top: auto; padding-top: 12px; font-size: 15px; font-weight: 700; }
+.strip-price span { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.strip-card .strip-link { font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---- the two services that finish the six offers ---- */
+.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.offer-card h3 { margin: 0; font-size: 21px; letter-spacing: -.02em; }
+.offer-card p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+.offer-card .offer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 14px; }
+.offer-card .offer-links a { font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---- sector cards ---- */
+.sector-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.sector-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--lime);
+  border-radius: 10px;
+  background: var(--white);
+}
+.sector-card h3 { margin: 0; font-size: 18px; }
+.sector-card p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.sector-card a { margin-top: auto; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---- price table ---- */
+.plan-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.plan-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+.plan-table thead th {
+  padding: 14px 16px;
+  text-align: start;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+html[dir="rtl"] .plan-table thead th { letter-spacing: 0; }
+.plan-table td, .plan-table tbody th { padding: 14px 16px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.plan-table tbody tr:last-child td, .plan-table tbody tr:last-child th { border-bottom: 0; }
+.plan-table tbody th { font-weight: 700; }
+.plan-table a { text-decoration: underline; text-underline-offset: 4px; }
+.plan-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); max-width: 860px; }
+
+/* ---- how we work ---- */
+.steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.step-card { padding: 28px 26px 8px 0; border-inline-end: 1px solid var(--line); min-height: 220px; }
+.step-card:not(:first-child) { padding-inline-start: 26px; }
+.step-card:last-child { border-inline-end: 0; }
+.step-card .step-num { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.step-card h3 { margin: 12px 0 10px; font-size: 20px; }
+.step-card p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+.step-meta { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 700; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; }
+
+.checklist { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.checklist li { position: relative; padding-inline-start: 24px; font-size: 14.5px; line-height: 1.7; }
+.checklist li::before { content: '·'; position: absolute; inset-inline-start: 6px; font-weight: 700; color: var(--lime); font-size: 22px; line-height: 1; }
+
+/* ---- honest note (e-invoice, limits, what is not ready) ---- */
+.honest-band {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--lime);
+  border-radius: 10px;
+  background: var(--white);
+  padding: 26px;
+}
+.honest-band h3 { margin: 0 0 10px; font-size: 19px; }
+.honest-band p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.8; color: var(--muted); }
+.honest-band p:last-child { margin-bottom: 0; }
+
+/* ---- founders ---- */
+.founders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.founder {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  padding: 26px 22px;
+  text-align: center;
+}
+.founder-avatar {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.founder-avatar img { display: block; width: 100%; height: 100%; }
+.founder h3 { margin: 0 0 6px; font-size: 19px; }
+.founder .founder-role { margin: 0; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+html[dir="rtl"] .founder .founder-role { letter-spacing: 0; }
+.founder p.founder-bio { margin: 14px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+
+/* ---- layout helpers ---- */
+.split-two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
+@media (max-width: 1080px) {
+  .strip-grid, .sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps-grid, .founders-grid { grid-template-columns: 1fr; }
+  .step-card, .step-card:not(:first-child) { padding: 22px 0; border-inline-end: 0; border-bottom: 1px solid var(--line); min-height: 0; }
+  .step-card:last-child { border-bottom: 0; }
+  .split-two { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 700px) {
+  .strip-grid, .sector-grid, .offer-grid { grid-template-columns: 1fr; }
+  .screen-slot { padding: 8px; }
+}
+
+/* The catalog stylesheet paints every .btn in copper, which leaves the hero's
+   secondary button looking identical to the primary one. Keep the two apart. */
+.plan-hero .hero-buttons .btn.outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.plan-hero .hero-buttons .btn.outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+  filter: none;
+}
+
+/* ---- proof: client quotes ---- */
+.stars-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.proof-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.quote.is-feature { grid-column: span 2; }
+.quote .stars { width: 108px; height: 20px; color: var(--lime); flex: none; }
+.quote blockquote { margin: 0; font-size: 15px; line-height: 1.9; }
+.quote.is-feature blockquote { font-size: 16px; }
+.quote figcaption { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.quote .quote-name { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+html[dir="rtl"] .quote .quote-name { letter-spacing: 0; font-size: 14px; }
+@media (max-width: 1080px) {
+  .proof-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote.is-feature { grid-column: span 2; }
+}
+@media (max-width: 700px) {
+  .proof-quotes { grid-template-columns: 1fr; }
+  .quote.is-feature { grid-column: span 1; }
+  .quote { padding: 20px; }
+}
+
+/* ---- guarantee band (how we work) ---- */
+.guarantee-band {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--lime);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 26px 30px;
+}
+.guarantee-band .eyebrow { margin: 0 0 10px; }
+.guarantee-line {
+  margin: 0;
+  font-size: clamp(19px, 2.1vw, 25px);
+  line-height: 1.65;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .guarantee-band { padding: 22px 20px; }
+  .guarantee-line { font-size: 18px; }
+}

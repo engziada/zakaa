@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
+
+function pngSize(path) {
+  const head = readFileSync(path).subarray(0, 24);
+  assert.equal(head.subarray(1, 4).toString(), 'PNG', `${path}: not a PNG`);
+  return { width: head.readUInt32BE(16), height: head.readUInt32BE(20) };
+}
 
 const localizedPages = [
   ['index.html', 'https://zakaa-ai.net/en/', 'https://zakaa-ai.net/'],
@@ -142,7 +150,7 @@ test('Arabic priority pages share navigation and persist the selected theme', as
     const html = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
     const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
     assert.ok(header, `${file}: header missing`);
-    for (const href of ['/', '/ar/about', '/ar/services', '/ar/products', '/ar/academy', '/ar/initiatives', '/ar/projects']) {
+    for (const href of ['/', '/ar/about', '/ar/services', '/ar/products', '/ar/pricing', '/ar/academy']) {
       assert.ok(header.includes(`href="${href}"`), `${file}: navigation link ${href} missing`);
     }
     assert.match(header, /id="theme-toggle"/, `${file}: theme control missing`);
@@ -247,7 +255,12 @@ test('every page has a title, a unique description and a 1200x630 social card', 
 
     for (const [tag, attr] of [['og:image', 'property'], ['twitter:image', 'name']]) {
       const value = html.match(new RegExp(`<meta ${attr}="${tag}" content="([^"]+)"`))?.[1];
-      assert.equal(value, 'https://zakaa-ai.net/og-cover.png', `${page}: ${tag}`);
+      assert.ok(value, `${page}: ${tag} missing`);
+      const cardUrl = new URL(value);
+      assert.equal(cardUrl.origin, 'https://zakaa-ai.net', `${page}: ${tag} host`);
+      const cardFile = fileURLToPath(new URL(`..${cardUrl.pathname}`, import.meta.url));
+      assert.ok(existsSync(cardFile), `${page}: ${tag} points at a missing file ${cardUrl.pathname}`);
+      assert.deepEqual(pngSize(cardFile), { width: 1200, height: 630 }, `${page}: ${tag} file is not 1200x630`);
     }
     assert.match(html, /<meta property="og:image:width" content="1200">/, page);
     assert.match(html, /<meta property="og:image:height" content="630">/, page);

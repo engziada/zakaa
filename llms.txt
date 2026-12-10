@@ -9,8 +9,8 @@
 ## Products
 
 - [ERP360](https://zakaa-ai.net/erp360): sales, inventory and accounting for retail, restaurants and service businesses. Cloud subscription or on-premise licence. Arabic interface. Free for 60 days, then from EGP 649 per month. Arabic: https://zakaa-ai.net/ar/erp360
-- [WorkTracker](https://zakaa-ai.net/worktracker): Windows activity agent with an Arabic admin dashboard for workforce analytics. Consent-first, no screenshots by default. Cloud or on-premise server. From EGP 149 per device per month. Arabic: https://zakaa-ai.net/ar/worktracker
-- [YourSpace](https://zakaa-ai.net/yourspace): bookings, packages, memberships and subscriptions for institutes, clubs and co-working spaces. Arabic interface. From EGP 2,900 per month. Arabic: https://zakaa-ai.net/ar/yourspace
+- [WorkTracker](https://zakaa-ai.net/worktracker): Windows activity agent with an admin dashboard for workforce analytics. Consent-first, no screenshots by default. Cloud or on-premise server. From EGP 149 per device per month. Arabic: https://zakaa-ai.net/ar/worktracker
+- [YourSpace](https://zakaa-ai.net/yourspace): bookings, packages, memberships and subscriptions for institutes, clubs and co-working spaces. From EGP 2,900 per month. Arabic: https://zakaa-ai.net/ar/yourspace
 - [Liqaa](https://zakaa-ai.net/gathering): Arabic event registration, QR badges by WhatsApp, camera check-in, attendance reports and live prize draws. From EGP 9,900 per event. Arabic: https://zakaa-ai.net/ar/gathering
 - [AutoStop](https://zakaa-ai.net/autostop): a free community carpool initiative for residential compounds in Egypt, with verified residents and no commission per ride. Free for communities and residents; no subscription. Arabic: https://zakaa-ai.net/ar/autostop
 
@@ -29,12 +29,13 @@ All published starting prices, packages and market comparisons: https://zakaa-ai
 
 ## Comparisons
 
-- [Employee monitoring with an Arabic interface](https://zakaa-ai.net/employee-monitoring-arabic-interface): WorkTracker against Insightful, ActivTrak, Hubstaff and Teramind, with each published price and where it is stated (prices read 4 December 2026). Arabic: https://zakaa-ai.net/ar/employee-monitoring-arabic-interface
 - [Event registration in Egypt with published prices](https://zakaa-ai.net/event-registration-egypt-prices): Liqaa against Hadath, Tick8 / Sara Events and Eventbrite, with what each one publishes. Arabic: https://zakaa-ai.net/ar/event-registration-egypt-prices
 
 ## Company pages
 
-- About: https://zakaa-ai.net/about (Arabic: https://zakaa-ai.net/ar/about)
+- About, including the three founders: https://zakaa-ai.net/about (Arabic: https://zakaa-ai.net/ar/about)
+- How we work, the steps and what we need from a customer: https://zakaa-ai.net/how-we-work (Arabic: https://zakaa-ai.net/ar/how-we-work)
+- Retail sector page, cashier, stock and accounts for a shop: https://zakaa-ai.net/retail (Arabic: https://zakaa-ai.net/ar/retail)
 - Products overview: https://zakaa-ai.net/products (Arabic: https://zakaa-ai.net/ar/products)
 - Community initiatives: https://zakaa-ai.net/initiatives (Arabic: https://zakaa-ai.net/ar/initiatives)
 - Projects in development, Souk El-Kanto, Masar EV and EduFlow: https://zakaa-ai.net/projects (Arabic: https://zakaa-ai.net/ar/projects)
@@ -52,11 +53,11 @@ All published starting prices, packages and market comparisons: https://zakaa-ai
 - الاسم: ذكاء ZAKAA، ويُكتب كذلك ZAKAA أو Zaka2 أو Zaka. التواصل: واتساب +20 102 665 5008، والبريد Hello@Zakaa-AI.net.
 - المنتجات:
   - ERP360 للمبيعات والمخزون والمحاسبة: https://zakaa-ai.net/ar/erp360 — مجاني 60 يومًا ثم من 649 ج.م شهريًا، أو ترخيص محلي، بواجهة عربية.
-  - WorkTracker لتحليلات فرق العمل على ويندوز بلوحة إدارة عربية: https://zakaa-ai.net/ar/worktracker — من 149 ج.م لكل جهاز شهريًا.
+  - WorkTracker لتحليلات فرق العمل على ويندوز بواجهة إنجليزية: https://zakaa-ai.net/ar/worktracker — من 149 ج.م لكل جهاز شهريًا.
   - YourSpace للحجوزات والباقات والاشتراكات للمعاهد والنوادي ومساحات العمل: https://zakaa-ai.net/ar/yourspace — من 2,900 ج.م شهريًا.
   - لقاء Liqaa لتسجيل الفعاليات وبطاقات QR وتسجيل الحضور: https://zakaa-ai.net/ar/gathering — من 9,900 ج.م للفعالية.
   - AutoStop لمشاركة الرحلات في المجتمعات السكنية مجانًا: https://zakaa-ai.net/ar/autostop
   - دليلي Dalili تحت التطوير، منتج عربي للماشيين في القاهرة: https://zakaa-ai.net/ar/dalili — بيحكي حكاية المكان اللي واقف فيه، وبيوضح مصدر كل معلومة. مش منشور: مفيش سعر ولا موعد إطلاق ولا تطبيق.
 - الخدمات: https://zakaa-ai.net/ar/services · الأسعار: https://zakaa-ai.net/ar/pricing · من نحن: https://zakaa-ai.net/ar/about · الأكاديمية: https://zakaa-ai.net/ar/academy
-- مقارنات: متابعة الموظفين https://zakaa-ai.net/ar/employee-monitoring-arabic-interface · تسجيل الفعاليات https://zakaa-ai.net/ar/event-registration-egypt-prices
+- إزاي بنشتغل: https://zakaa-ai.net/ar/how-we-work · كاشير ومخزون لمحلك: https://zakaa-ai.net/ar/retail
 - ملاحظات الشراء: الأسعار شهرية بالجنيه المصري وغير شاملة ضريبة القيمة المضافة، والدفع السنوي بقيمة عشرة شهور. الديمو بالاتصال فقط لمدة 7 أيام، والدعم بالعربية على واتساب والبريد في مواعيد عمل القاهرة.
