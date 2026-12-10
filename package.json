@@ -7,6 +7,7 @@
     "build": "node scripts/build_pages.mjs",
     "build:check": "node scripts/build_pages.mjs --check",
     "compare": "node scripts/compare_pages.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:live": "CHECK_LIVE_VERIFICATION=1 node --test tests/*.test.mjs"
   }
 }
