@@ -145,3 +145,4 @@ html[dir='rtl'] .do-row h4, html[dir='rtl'] .why h4 { font-family: 'Tajawal', sa
 .product-screen figcaption{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
 .product-screen[hidden]{display:none}
 @media(max-width:720px){.product-screen{padding:8px}}
+.product-screens{display:grid;gap:18px}
