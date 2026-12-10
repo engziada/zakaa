@@ -322,4 +322,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/event-registration-egypt-prices"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/event-registration-egypt-prices"/>
   </url>
+  <url>
+    <loc>https://zakaa-ai.net/dalili</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/dalili"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/dalili"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/dalili"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/dalili</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/dalili"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/dalili"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/dalili"/>
+  </url>
 </urlset>
