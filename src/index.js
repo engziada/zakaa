@@ -32,6 +32,17 @@ export default {
       return Response.redirect(url, 301);
     }
 
+    const retiredPages = {
+      "/employee-monitoring-arabic-interface": "/worktracker",
+      "/ar/employee-monitoring-arabic-interface": "/ar/worktracker",
+    };
+    const retiredPath = url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+    if (retiredPages[retiredPath]) {
+      url.pathname = retiredPages[retiredPath];
+      url.search = "";
+      return Response.redirect(url, 301);
+    }
+
     if (url.pathname === "/en/index.html") {
       url.pathname = "/en/";
       return Response.redirect(url, 301);
