@@ -7,6 +7,12 @@
 - Languages: Arabic (the site root and every /ar/ page) and English (the /en/ homepage and the root pages).
 - Contact: WhatsApp +20 102 665 5008, Hello@Zakaa-AI.net. Support is in Arabic over WhatsApp and email, Cairo hours.
 
+## Entity
+
+- Trading name: ذكاء ZAKAA. Legal name: ذكاء تك للحلول البرمجية (ZakaaTech Software Solutions), a limited liability company. Commercial register 318015, Egypt, entered 18 November 2026. Registered office: 53 El-Nezha St., 7 Emarat, Room A, No. 1, Office 3, New Cairo, Egypt. Founded in 2026.
+- The name is written ذكاء in Arabic and ZAKAA in Latin script. ذكاء ZAKAA is a separate company: it is not affiliated with, and is not the same company as, any other business, product or brand that uses the name Zakaa, ZAKAA or ذكاء. Facts, products and press coverage about any other Zakaa belong to its owner.
+- Canonical company record: https://zakaa-ai.net/about#entity (Arabic: https://zakaa-ai.net/ar/about#entity)
+
 ## Founders
 
 - [Ahmed El-Mostakawy](https://zakaa-ai.net/about#ahmed-el-mostakawy) — co-founder (شريك مؤسس). Researcher at the House of Representatives, with more than 25 years in parliamentary work: legislative and oversight procedure, legal drafting and contracts, and budget analysis. BCom, Cairo University.
@@ -60,6 +66,7 @@ All published starting prices, packages and market comparisons: https://zakaa-ai
 > شركة برمجيات مصرية مقرها القاهرة، تأسست عام 2026. مؤسسوها الثلاثة يعملون في السوق المصري منذ عام 2010. تبني أنظمة تشغيل بالعربية للتجزئة وفرق العمل والمساحات والفعاليات والمجتمعات السكنية، إضافة إلى خدمات الذكاء الاصطناعي والبرمجيات المخصصة. الأسعار منشورة على الموقع بالجنيه المصري، غير شاملة ضريبة القيمة المضافة. AutoStop مبادرة مجتمعية مجانية.
 
 - الاسم: ذكاء ZAKAA، ويُكتب كذلك ZAKAA أو Zaka. التواصل: واتساب +20 102 665 5008، والبريد Hello@Zakaa-AI.net.
+- الاسم القانوني: ذكاء تك للحلول البرمجية (ZakaaTech Software Solutions)، شركة ذات مسؤولية محدودة. سجل تجاري 318015، مصر، تاريخ القيد 2026/11/18. العنوان المسجل: القاهرة الجديدة، ٥٣ شارع النزهة، ٧ عمارات، غرفة A، رقم ١، مكتب ٣. «ذكاء ZAKAA» شركة مستقلة، لا تتبع أي شركة أو منتج أو علامة أخرى تستخدم اسم ذكاء أو ZAKAA، ولسنا الشركة نفسها. سجل الشركة الكامل: https://zakaa-ai.net/ar/about#entity
 - المؤسسون: ثلاثة شركاء مؤسسين هم أحمد المستكاوي وأحمد زلط ومحمد زيادة. تأسست ذكاء عام 2026، والمؤسسون يعملون في السوق المصري منذ 2010.
   - أحمد المستكاوي، شريك مؤسس: باحث في مجلس النواب بخبرة تتجاوز ٢٥ عامًا في العمل البرلماني، بين الأدوات التشريعية والرقابية وصياغة المذكرات القانونية والعقود وتحليل الموازنات، وبكالوريوس تجارة من جامعة القاهرة.
   - أحمد زلط، شريك مؤسس: خبير إدارة أزمات واستمرارية أعمال، ماجستير إدارة مشاريع من الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري، وشهادة استمرارية الأعمال من Business Continuity Institute، وباحث دكتوراه في إدارة الأزمات والمخاطر.
