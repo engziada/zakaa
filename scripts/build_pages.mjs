@@ -173,6 +173,9 @@ export function buildContext(front, site) {
     footerLinks,
     email: front.email || site.footer.email,
     tagline: site.footer.tagline[labels],
+    legal: site.footer.legal[labels],
+    legalEn: site.footer.legal.en,
+    legalAr: site.footer.legal.ar,
     socials: site.socials,
   };
 }
