@@ -6,7 +6,8 @@ The pages at the repository root are generated. Edit the sources here, run
 ## Layout
 
 ```
-src/site/site.json                   shared strings: brand, nav items, footer links, socials
+src/site/site.json                   shared strings: brand, nav items, footer links, socials,
+                                     and the Organization + WebSite JSON-LD identity
 src/site/layouts/page.html           the document skeleton (html/head/body, slots for the rest)
 src/site/partials/site-header.html   skip link + header + nav, one copy for every page
 src/site/partials/site-footer.html   footer, one copy for every page
@@ -65,6 +66,11 @@ order inside a tag, self-closing form only) or `changed`.
 
 ## Notes
 
+- The Organization and WebSite JSON-LD nodes are written once, under `schema` in
+  `site.json`, and the build puts them in front of every page's own graph. A page
+  file therefore carries only its own nodes (WebPage, BreadcrumbList, Product,
+  FAQPage); adding an Organization node by hand in a page has no effect. Founders,
+  founding year, address and the name variants change in one place.
 - Keep the partials on one line. The rendered markup is the site's markup byte
   for byte, and a line break between two inline elements is a space.
 - The header's aria labels (nav, theme button, menu button) are English on every

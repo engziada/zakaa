@@ -210,9 +210,61 @@ test('robots.txt allows the search engines and AI crawlers and points at the sit
   assert.doesNotMatch(robots, /^Disallow: \/\S/m, 'robots.txt blocks a path');
 });
 
+test('every page carries the same founders, address and name variants from one source', async () => {
+  const site = JSON.parse(await readFile(new URL('../src/site/site.json', import.meta.url), 'utf8'));
+  const { organization } = site.schema;
+  assert.equal(organization.founder.length, 3, 'site.json: expected three founders');
+  assert.equal(organization.foundingDate, '2026-11', 'site.json: founding year and month');
+  assert.deepEqual(organization.legalName, ['ذكاء تك للحلول البرمجية', 'ZakaaTech Software Solutions'], 'site.json: legal name in both scripts');
+  assert.ok(!organization.alternateName.includes('Zaka2'), 'site.json: alternateName still carries Zaka2');
+  for (const page of await pagePaths()) {
+    const html = await readPage(page);
+    const nodes = ldBlocks(html).map(block => block['@graph'] || [block]).flat();
+    const org = nodes.find(node => node['@id'] === 'https://zakaa-ai.net/#organization');
+    assert.deepEqual(org, organization, `${page}: Organization node drifted from src/site/site.json`);
+  }
+});
+
+// A Product Offer that no longer matches the price printed on the same page is
+// how the Liqaa event price sat at 9,900 in the structured data while the page
+// said 400. Compare every non-zero Offer price with the page's own visible text.
+function visibleNumbers(html) {
+  const digits = '٠١٢٣٤٥٦٧٨٩';
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[٠-٩]/g, (d) => String(digits.indexOf(d)))
+    .replace(/[\u066C,]/g, '');
+  return new Set([...text.matchAll(/\d+/g)].map((m) => m[0]));
+}
+
+test('every Product Offer price is a price the page itself shows', async () => {
+  let checked = 0;
+  for (const page of await pagePaths()) {
+    const html = await readPage(page);
+    const products = ldBlocks(html)
+      .map((block) => block['@graph'] || [block])
+      .flat()
+      .filter((node) => node['@type'] === 'Product');
+    if (!products.length) continue;
+    const numbers = visibleNumbers(html);
+    for (const product of products) {
+      for (const offer of product.offers || []) {
+        const price = String(offer.price);
+        if (price === '0') continue;
+        assert.ok(
+          numbers.has(price),
+          `${page}: ${product.name} offer "${offer.name}" is ${price} but the page never prints that price`,
+        );
+        checked += 1;
+      }
+    }
+  }
+  assert.ok(checked >= 8, `expected to check the product offers, only checked ${checked}`);
+});
+
 test('every page carries one Organization and one WebSite identity', async () => {
   const orgSameAs = [
-    'https://www.linkedin.com/company/zakaa-ai/',
     'https://www.youtube.com/@ZAKAA-AI-Net',
     'https://www.tiktok.com/@zakaa.tech',
   ];
@@ -300,6 +352,21 @@ test('llms.txt describes the company, the products and the Arabic pages', async 
   }
   assert.match(llms, /## بالعربي/);
   assert.match(llms, /[\u0600-\u06FF]{10,}/);
+});
+
+test('llms.txt names the three founders and the market-experience line in both languages', async () => {
+  const llms = await readFile(new URL('../llms.txt', import.meta.url), 'utf8');
+  for (const name of ['Ahmed El-Mostakawy', 'Ahmed Zalt', 'Mohamed Ziada']) {
+    assert.ok(llms.includes(name), `llms.txt: founder ${name} missing`);
+  }
+  for (const name of ['أحمد المستكاوي', 'أحمد زلط', 'محمد زيادة']) {
+    assert.ok(llms.includes(name), `llms.txt: Arabic founder name ${name} missing`);
+  }
+  assert.match(llms, /founded in 2026/, 'llms.txt: English founding year missing');
+  assert.match(llms, /تأسست عام 2026/, 'llms.txt: Arabic founding year missing');
+  assert.match(llms, /founders have worked in the Egyptian market since 2010/, 'llms.txt: the 2010 market line is not attributed to the founders');
+  assert.match(llms, /المؤسسون يعملون في السوق المصري منذ 2010/, 'llms.txt: the Arabic 2010 market line is not attributed to the founders');
+  assert.ok(!llms.includes('Zaka2'), 'llms.txt: still carries the Zaka2 alias');
 });
 
 // ---- search engine ownership files

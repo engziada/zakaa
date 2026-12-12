@@ -57,6 +57,34 @@ export function render(template, ctx) {
   });
 }
 
+const ORGANIZATION_ID = 'https://zakaa-ai.net/#organization';
+const WEBSITE_ID = 'https://zakaa-ai.net/#website';
+const JSONLD_SCRIPT = /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g;
+
+/**
+ * Put the one Organization and WebSite identity from site.json into every
+ * page's JSON-LD graph, in front of the page's own WebPage, BreadcrumbList,
+ * Product and FAQ nodes. The identity is written once, in site.json, so the
+ * 50 pages cannot drift apart on founders, address or name variants.
+ */
+function injectIdentity(head, site) {
+  const { organization, website } = site.schema;
+  return head.replace(JSONLD_SCRIPT, (whole, open, body, close) => {
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      return whole;
+    }
+    if (!Array.isArray(data['@graph'])) return whole;
+    const rest = data['@graph'].filter(
+      (node) => node['@id'] !== ORGANIZATION_ID && node['@id'] !== WEBSITE_ID,
+    );
+    data['@graph'] = [organization, website, ...rest];
+    return open + JSON.stringify(data) + close;
+  });
+}
+
 function parsePageFile(file) {
   const raw = readText(file);
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -161,7 +189,7 @@ export function renderPage(page, site) {
     dir: ctx.dir,
     theme: ctx.theme,
     bodyAttrs: ctx.bodyAttrs,
-    head: page.head,
+    head: injectIdentity(page.head, site),
     header: render(headerTpl, ctx),
     content: page.content,
     footer: render(footerTpl, ctx),
