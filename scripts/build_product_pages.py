@@ -64,12 +64,8 @@ footer = ('<footer class="site-footer"><div class="wrap"><div class="footer-link
           + '<a href="mailto:Support@Zakaa-AI.net">Support@Zakaa-AI.net</a></div>'
           + '<p>© <span id="year"></span> ذكاء ZAKAA · ' + t('Intelligence by design.', 'ذكاء يصنع الفرق.') + '</p></div></footer>')
 
-chat = ('<button class="assistant-link" id="zakaa-chat-toggle" type="button" aria-haspopup="dialog" '
-        'aria-controls="zakaa-chat-panel" aria-expanded="false"><span>' + t('Ask ذكاء ZAKAA', 'اسأل ذكاء') + '</span></button>')
-
 SCRIPTS = ('<script src="/assets/restored-copy.js" defer></script><script src="/assets/site.js" defer></script>'
-           '<script src="/assets/motion.js" defer></script><script src="/assets/theme-toggle.js" defer></script>'
-           '<script src="/assets/chat.js" defer></script>')
+           '<script src="/assets/motion.js" defer></script><script src="/assets/theme-toggle.js" defer></script>')
 
 def head_for(slug, title, desc, schema):
     head = (R / 'scripts/head-template.html').read_text(encoding='utf-8')
@@ -118,7 +114,7 @@ def render(slug, title, title_ar, desc, desc_ar, body, schema):
     doc = (head + '<body class="catalog-site" data-title-en="' + esc(title) + '" data-title-ar="' + esc(title_ar)
            + '" data-description-en="' + esc(desc) + '" data-description-ar="' + esc(desc_ar) + '">'
            + '<a class="skip" href="#main">' + t('Skip to content', 'تجاوز إلى المحتوى') + '</a>'
-           + hdr + '<main id="main">' + body + contact + '</main>' + footer + chat + SCRIPTS + '</body></html>')
+           + hdr + '<main id="main">' + body + contact + '</main>' + footer + SCRIPTS + '</body></html>')
     (R / (slug + '.html')).write_text(doc, encoding='utf-8')
     return doc
 
