@@ -92,6 +92,10 @@
     "tagline": {
       "en": "Intelligence by design.",
       "ar": "ذكاء يصنع الفرق."
+    },
+    "addressLabel": {
+      "en": "Registered address",
+      "ar": "العنوان المسجل"
     }
   },
   "socials": [
@@ -130,6 +134,7 @@
       "telephone": "+201026655008",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3",
         "addressLocality": "Cairo",
         "addressCountry": "EG"
       },
