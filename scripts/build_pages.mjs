@@ -173,6 +173,10 @@ export function buildContext(front, site) {
     footerLinks,
     email: front.email || site.footer.email,
     tagline: site.footer.tagline[labels],
+    addressLabel: site.footer.addressLabel[labels],
+    addressLabelEn: site.footer.addressLabel.en,
+    addressLabelAr: site.footer.addressLabel.ar,
+    registeredAddress: site.schema.organization.address.streetAddress,
     socials: site.socials,
   };
 }
@@ -191,10 +195,20 @@ export function renderPage(page, site) {
     bodyAttrs: ctx.bodyAttrs,
     head: injectIdentity(page.head, site),
     header: render(headerTpl, ctx),
-    content: page.content,
+    content: render(page.content, ctx),
     footer: render(footerTpl, ctx),
     tail: page.tail,
   });
+}
+
+/**
+ * Plain-text files rendered from src/site/<name> to <name> at the repo root, so
+ * a fact written once in site.json reaches them too instead of being retyped.
+ */
+const TEXT_OUTPUTS = ['llms.txt'];
+
+export function buildTextContext(site) {
+  return { registeredAddress: site.schema.organization.address.streetAddress };
 }
 
 export function build({ check = false } = {}) {
@@ -209,6 +223,14 @@ export function build({ check = false } = {}) {
     if (!check && changed) writeFileSync(outPath, html, 'utf8');
     results.push({ page: relative(ROOT, outPath).split(sep).join('/'), changed });
   }
+  for (const name of TEXT_OUTPUTS) {
+    const text = render(readText(join(SITE_DIR, name)), buildTextContext(site));
+    const outPath = join(ROOT, name);
+    const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
+    const changed = current !== text;
+    if (!check && changed) writeFileSync(outPath, text, 'utf8');
+    results.push({ page: name, changed });
+  }
   return results;
 }
 
@@ -219,6 +241,6 @@ if (invokedDirectly) {
   const changed = results.filter((r) => r.changed);
   for (const r of changed) console.log(`${check ? 'stale' : 'wrote'} ${r.page}`);
   const verb = check ? 'stale' : 'written';
-  console.log(`${results.length} pages, ${changed.length} ${verb}`);
+  console.log(`${results.length} files, ${changed.length} ${verb}`);
   if (check && changed.length) process.exit(1);
 }

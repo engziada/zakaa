@@ -3,6 +3,7 @@
 > Egyptian software company based in Cairo, founded in 2026. Its three co-founders have worked in the Egyptian market since 2010. Builds Arabic-first operational software for retail, workforce, spaces, events and residential communities, plus AI and custom software services. Packages and prices are published on the site in Egyptian pounds (EGP), excluding VAT. AutoStop is a free community initiative.
 
 - Company: ذكاء ZAKAA, also written ZAKAA or Zaka. Based in Cairo, Egypt; works with businesses in Egypt and the region.
+- Registered address: القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3
 - Founders: three co-founders, Ahmed El-Mostakawy, Ahmed Zalt and Mohamed Ziada (أحمد المستكاوي، أحمد زلط، محمد زيادة). ZAKAA was founded in 2026; the founders have worked in the Egyptian market since 2010.
 - Languages: Arabic (the site root and every /ar/ page) and English (the /en/ homepage and the root pages).
 - Contact: WhatsApp +20 102 665 5008, Hello@Zakaa-AI.net. Support is in Arabic over WhatsApp and email, Cairo hours.
@@ -60,6 +61,7 @@ All published starting prices, packages and market comparisons: https://zakaa-ai
 > شركة برمجيات مصرية مقرها القاهرة، تأسست عام 2026. مؤسسوها الثلاثة يعملون في السوق المصري منذ عام 2010. تبني أنظمة تشغيل بالعربية للتجزئة وفرق العمل والمساحات والفعاليات والمجتمعات السكنية، إضافة إلى خدمات الذكاء الاصطناعي والبرمجيات المخصصة. الأسعار منشورة على الموقع بالجنيه المصري، غير شاملة ضريبة القيمة المضافة. AutoStop مبادرة مجتمعية مجانية.
 
 - الاسم: ذكاء ZAKAA، ويُكتب كذلك ZAKAA أو Zaka. التواصل: واتساب +20 102 665 5008، والبريد Hello@Zakaa-AI.net.
+- العنوان المسجل: القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3
 - المؤسسون: ثلاثة شركاء مؤسسين هم أحمد المستكاوي وأحمد زلط ومحمد زيادة. تأسست ذكاء عام 2026، والمؤسسون يعملون في السوق المصري منذ 2010.
   - أحمد المستكاوي، شريك مؤسس: باحث في مجلس النواب بخبرة تتجاوز ٢٥ عامًا في العمل البرلماني، بين الأدوات التشريعية والرقابية وصياغة المذكرات القانونية والعقود وتحليل الموازنات، وبكالوريوس تجارة من جامعة القاهرة.
   - أحمد زلط، شريك مؤسس: خبير إدارة أزمات واستمرارية أعمال، ماجستير إدارة مشاريع من الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري، وشهادة استمرارية الأعمال من Business Continuity Institute، وباحث دكتوراه في إدارة الأزمات والمخاطر.
