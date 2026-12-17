@@ -5,6 +5,8 @@
 .brand-art { display: block; line-height: 0; mix-blend-mode: screen; }
 .wordmark { display: block; width: 125px; height: 48px; overflow: hidden; filter: grayscale(1) invert(1) contrast(1.6) sepia(.35); }
 .wordmark-ar { display: none; width: 94px; height: 58px; }
+/* The footer carries the full square Zakaa mark in both languages, not a script crop. */
+.site-footer .wordmark-square { width: 72px; height: 72px; }
 .brand .brand-sub { font-size: 6px; margin: 0; letter-spacing: .16em; }
 html[dir='rtl'] .wordmark-en { display: none; }
 html[dir='rtl'] .wordmark-ar { display: block; }
@@ -102,6 +104,7 @@ html[dir='rtl'] .do-row h4, html[dir='rtl'] .why h4 { font-family: 'Tajawal', sa
   .brand { min-width: 125px; }
   .wordmark { width: 110px; height: 42px; }
   .wordmark-ar { width: 77px; height: 48px; }
+  .site-footer .wordmark-square { width: 60px; height: 60px; }
   html[dir='rtl'] .brand { min-width: 90px; }
   .do-list { grid-template-columns: 1fr; }
   .do-row, .do-row:nth-child(-n+2), .do-row:last-child { grid-column: 1; }
