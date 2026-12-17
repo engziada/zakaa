@@ -92,6 +92,26 @@
     "tagline": {
       "en": "Intelligence by design.",
       "ar": "ذكاء يصنع الفرق."
+    },
+    "legal": {
+      "companyName": "ذكاء تك",
+      "taxRegistration": "101345879",
+      "commercialRegister": "318015",
+      "registeredAddress": "القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3",
+      "labels": {
+        "tax": {
+          "en": "Tax registration number",
+          "ar": "رقم التسجيل الضريبي"
+        },
+        "commercial": {
+          "en": "Commercial register number",
+          "ar": "رقم السجل التجاري"
+        },
+        "address": {
+          "en": "Registered address",
+          "ar": "العنوان المسجل"
+        }
+      }
     }
   },
   "socials": [
