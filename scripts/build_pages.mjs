@@ -15,7 +15,7 @@
  * to ar/about.html. The assets directory in wrangler.jsonc is the repo root and
  * does not change: the built files land exactly where they are today.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -223,7 +223,10 @@ export function build({ check = false } = {}) {
     const html = renderPage(page, site);
     const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
     const changed = current !== html;
-    if (!check && changed) writeFileSync(outPath, html, 'utf8');
+    if (!check && changed) {
+      mkdirSync(dirname(outPath), { recursive: true });
+      writeFileSync(outPath, html, 'utf8');
+    }
     results.push({ page: relative(ROOT, outPath).split(sep).join('/'), changed });
   }
   return results;
