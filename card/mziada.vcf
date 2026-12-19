@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Ziada;Muhammad;;;
+FN:Muhammad Ziada
+ORG:ذكاء ZAKAA
+TITLE:شريك مؤسس · Co-founder
+EMAIL;TYPE=WORK,INTERNET:M.Ziada@zakaa-ai.net
+TEL;TYPE=CELL,VOICE:+201555250555
+item1.TEL;TYPE=CELL,VOICE;TYPE=WHATSAPP:+201026655008
+item1.X-ABLabel:WhatsApp
+URL:https://zakaa-ai.net
+END:VCARD

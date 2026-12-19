@@ -1,0 +1,282 @@
+/* ==========================================================================
+   Digital founder cards — /card/<slug>
+   Dark only, phone first: the page a printed card's QR code opens.
+   Tokens come from theme.css; this file adds only the card itself.
+   ========================================================================== */
+
+.card-site {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
+}
+
+.card-main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 32px 18px 36px;
+  padding-block: max(32px, env(safe-area-inset-top)) 36px;
+}
+
+/* Brand lockup: ذكاء ZAKAA, the same order as the header on every page. */
+.card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.card-brand .brand-ar {
+  font-family: var(--font-arabic);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.card-brand .brand-en {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-base);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.card-brand .brand-en::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--copper);
+  border-radius: 1px;
+  box-shadow: 0 0 14px var(--copper);
+}
+
+/* The card */
+.id-card {
+  position: relative;
+  width: min(100%, 420px);
+  padding: 30px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(130% 80% at 50% -20%, rgba(229, 178, 93, .18), transparent 62%),
+    linear-gradient(180deg, #191410 0%, #100c09 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(247, 203, 120, .12);
+  overflow: hidden;
+}
+.id-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--copper), transparent);
+  opacity: .85;
+}
+.id-card::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -62px;
+  bottom: -74px;
+  width: 160px;
+  height: 160px;
+  border: 1px solid rgba(229, 178, 93, .14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.id-eyebrow {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-arabic);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--copper);
+  letter-spacing: 0;
+}
+.id-eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--copper);
+  flex: none;
+}
+
+.id-name-ar {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(30px, 8.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.id-name-en {
+  margin: 8px 0 0;
+  text-align: end;
+  font-family: var(--font-base);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.id-role {
+  margin: 14px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-arabic);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--copper-radiant);
+}
+.id-role-sep { color: var(--copper-deep); }
+.id-role-en {
+  font-family: var(--font-base);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Contact rows: each one is the tap target for that channel. */
+.id-rows {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 2px;
+}
+.id-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 10px;
+  margin-inline: -10px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background .18s ease;
+}
+.id-row:hover,
+.id-row:focus-visible { background: rgba(229, 178, 93, .08); }
+.row-label {
+  flex: none;
+  min-width: 52px;
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.row-value {
+  text-align: start;
+  font-family: var(--font-base);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+/* Save contact */
+.id-save {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--copper-radiant), var(--copper));
+  color: #1a1207;
+  text-decoration: none;
+  box-shadow: 0 12px 26px rgba(229, 178, 93, .22);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.id-save:hover,
+.id-save:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(229, 178, 93, .3);
+}
+.id-save .save-ar {
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.id-save .save-en {
+  font-family: var(--font-base);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: .72;
+}
+
+.id-foot {
+  margin: 18px 0 0;
+  text-align: center;
+}
+.id-foot a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--muted);
+  text-decoration: none;
+}
+.id-foot a:hover { color: var(--copper); }
+
+@media (min-width: 480px) {
+  .id-card { padding: 34px 28px 26px; }
+}
+
+@media (max-width: 360px) {
+  .card-main { padding-inline: 12px; }
+  .id-card { padding: 24px 16px 18px; }
+  .row-value { font-size: 14.5px; }
+  .row-label { min-width: 46px; }
+}
+
+/* Language pair: /card/<slug> is English, /ar/card/<slug> is Arabic. */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(100%, 420px);
+}
+.card-lang {
+  font-family: var(--font-base);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease, border-color .18s ease;
+}
+.card-lang:hover,
+.card-lang:focus-visible { color: var(--copper); border-color: var(--copper-deep); }
+html[lang="ar"] .card-lang { font-family: var(--font-arabic); text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+/* The English page leads with the Latin name and carries the Arabic one under it. */
+html[lang="en"] .id-name-ar { font-family: var(--font-base); letter-spacing: -.03em; font-size: clamp(30px, 8.4vw, 37px); }
+html[lang="en"] .id-name-en { font-family: var(--font-arabic); text-transform: none; letter-spacing: 0; font-size: 17px; }
+html[lang="en"] .id-role-ar { font-family: var(--font-arabic); }

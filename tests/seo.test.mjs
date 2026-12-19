@@ -325,7 +325,14 @@ test('every page has a title, a unique description and a 1200x630 social card', 
 test('the sitemap lists exactly the built pages', async () => {
   const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
   const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).sort();
-  const built = (await pagePaths()).map(urlFor).sort();
+  // a page that asks not to be indexed does not belong in the sitemap
+  const built = [];
+  for (const page of await pagePaths()) {
+    const html = await readPage(page);
+    if (/<meta name="robots" content="noindex/.test(html)) continue;
+    built.push(urlFor(page));
+  }
+  built.sort();
   assert.deepEqual(listed, built);
   for (const block of sitemap.match(/<url>[\s\S]*?<\/url>/g)) {
     const loc = block.match(/<loc>(.*?)<\/loc>/)[1];
@@ -356,7 +363,7 @@ test('llms.txt describes the company, the products and the Arabic pages', async 
 
 test('llms.txt names the three founders and the market-experience line in both languages', async () => {
   const llms = await readFile(new URL('../llms.txt', import.meta.url), 'utf8');
-  for (const name of ['Ahmed El-Mostakawy', 'Ahmed Zalt', 'Mohamed Ziada']) {
+  for (const name of ['Ahmed Elmestkawy', 'Ahmed Zalat', 'Mohamed Ziada']) {
     assert.ok(llms.includes(name), `llms.txt: founder ${name} missing`);
   }
   for (const name of ['أحمد المستكاوي', 'أحمد زلط', 'محمد زيادة']) {

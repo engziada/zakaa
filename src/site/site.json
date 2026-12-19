@@ -156,13 +156,13 @@
       "founder": [
         {
           "@type": "Person",
-          "name": "Ahmed El-Mostakawy",
+          "name": "Ahmed Elmestkawy",
           "alternateName": "أحمد المستكاوي",
           "jobTitle": [
             "Co-founder",
             "شريك مؤسس"
           ],
-          "url": "https://zakaa-ai.net/about#ahmed-el-mostakawy",
+          "url": "https://zakaa-ai.net/about#ahmed-elmestkawy",
           "worksFor": {
             "@id": "https://zakaa-ai.net/#organization"
           },
@@ -170,13 +170,13 @@
         },
         {
           "@type": "Person",
-          "name": "Ahmed Zalt",
+          "name": "Ahmed Zalat",
           "alternateName": "أحمد زلط",
           "jobTitle": [
             "Co-founder",
             "شريك مؤسس"
           ],
-          "url": "https://zakaa-ai.net/about#ahmed-zalt",
+          "url": "https://zakaa-ai.net/about#ahmed-zalat",
           "worksFor": {
             "@id": "https://zakaa-ai.net/#organization"
           },

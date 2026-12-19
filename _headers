@@ -1,0 +1,15 @@
+# Digital founder cards: serve each contact file as a vCard download.
+/card/mziada.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="ZAKAA-Muhammad-Ziada.vcf"
+  Cache-Control: public, max-age=3600
+
+/card/azalat.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="ZAKAA-Ahmed-Zalat.vcf"
+  Cache-Control: public, max-age=3600
+
+/card/aelmestkawy.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment; filename="ZAKAA-Ahmed-Elmestkawy.vcf"
+  Cache-Control: public, max-age=3600

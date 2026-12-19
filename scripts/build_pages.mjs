@@ -15,7 +15,7 @@
  * to ar/about.html. The assets directory in wrangler.jsonc is the repo root and
  * does not change: the built files land exactly where they are today.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -196,8 +196,10 @@ export function renderPage(page, site) {
   const ctx = buildContext(page.front, site);
   const headerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-header.html'));
   const footerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-footer.html'));
+  // a page picks its skeleton with front matter "layout": "card" -> layouts/card.html
   // the layout keeps its single trailing newline: the built pages end with one
-  const layoutTpl = readText(join(SITE_DIR, 'layouts', 'page.html')).replace(/\n+$/, '\n');
+  const layoutName = page.front.layout || 'page';
+  const layoutTpl = readText(join(SITE_DIR, 'layouts', `${layoutName}.html`)).replace(/\n+$/, '\n');
 
   return render(layoutTpl, {
     lang: ctx.lang,
@@ -221,7 +223,10 @@ export function build({ check = false } = {}) {
     const html = renderPage(page, site);
     const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
     const changed = current !== html;
-    if (!check && changed) writeFileSync(outPath, html, 'utf8');
+    if (!check && changed) {
+      mkdirSync(dirname(outPath), { recursive: true });
+      writeFileSync(outPath, html, 'utf8');
+    }
     results.push({ page: relative(ROOT, outPath).split(sep).join('/'), changed });
   }
   return results;
