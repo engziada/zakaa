@@ -1,5 +1,26 @@
 import chat from "./chat.js";
 
+/**
+ * The visitor's language from Accept-Language, or null when the header does not
+ * clearly prefer one. Arabic wins on a tie with English only when it is ranked
+ * higher; a header with neither says nothing.
+ */
+function prefersArabic(header) {
+  if (!header) return null;
+  let arabic = 0;
+  let other = 0;
+  for (const part of header.split(",")) {
+    const [tag, ...params] = part.trim().split(";");
+    const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+    const weight = q ? Number.parseFloat(q.slice(2)) || 0 : 1;
+    const language = tag.trim().toLowerCase();
+    if (language === "ar" || language.startsWith("ar-")) arabic = Math.max(arabic, weight);
+    else if (language === "en" || language.startsWith("en-") || language === "*") other = Math.max(other, weight);
+  }
+  if (arabic === other) return null;
+  return arabic > other;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -22,6 +43,18 @@ export default {
           "cache-control": "public, max-age=3600",
         },
       });
+    }
+
+    // Digital founder cards: the printed QR opens /card/<slug> (English) and
+    // /ar/card/<slug> is the Arabic twin. Send a visitor to the page in the
+    // language their browser asks for, and leave everyone else where they are.
+    const cardPath = url.pathname.match(/^\/(ar\/)?card\/([a-z]+)\/?$/);
+    if (cardPath && (request.method === "GET" || request.method === "HEAD")) {
+      const wantsArabic = prefersArabic(request.headers.get("accept-language"));
+      if (wantsArabic !== null && wantsArabic !== Boolean(cardPath[1])) {
+        url.pathname = wantsArabic ? `/ar/card/${cardPath[2]}` : `/card/${cardPath[2]}`;
+        return Response.redirect(url.toString(), 302);
+      }
     }
 
     const legacyRoutes = ["/index_old", "/index_old2", "/index_old3", "/zakaa-portfolio-selected"];
