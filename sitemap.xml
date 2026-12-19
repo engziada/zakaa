@@ -350,4 +350,22 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/retail"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/retail"/>
   </url>
+  <url>
+    <loc>https://zakaa-ai.net/card/mziada</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/card/mziada"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/card/mziada"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/card/azalat</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/card/azalat"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/card/azalat"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/card/aelmestkawy</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/card/aelmestkawy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/card/aelmestkawy"/>
+  </url>
 </urlset>
