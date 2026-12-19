@@ -47,6 +47,7 @@ The three markers are only in the source; the build strips them.
 | `langToggle` | `{ "href", "lang", "label" }` for the language switch |
 | `cta` | the "let's talk" link |
 | `overrides` | replaces one link target, `{ "academy": "/ar/academy" }` |
+| `layout` | skeleton to use, `page` (the default) or `card` for the `/card/<slug>` pages, which have no header, nav or footer |
 
 Adding a page: copy the closest page file, change the path, the head block and
 the content, then `npm run build`.
