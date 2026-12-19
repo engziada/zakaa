@@ -196,8 +196,10 @@ export function renderPage(page, site) {
   const ctx = buildContext(page.front, site);
   const headerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-header.html'));
   const footerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-footer.html'));
+  // a page picks its skeleton with front matter "layout": "card" -> layouts/card.html
   // the layout keeps its single trailing newline: the built pages end with one
-  const layoutTpl = readText(join(SITE_DIR, 'layouts', 'page.html')).replace(/\n+$/, '\n');
+  const layoutName = page.front.layout || 'page';
+  const layoutTpl = readText(join(SITE_DIR, 'layouts', `${layoutName}.html`)).replace(/\n+$/, '\n');
 
   return render(layoutTpl, {
     lang: ctx.lang,
