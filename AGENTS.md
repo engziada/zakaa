@@ -1,5 +1,7 @@
 # AGENTS.md
 
+## What this is
+
 Static marketing site for Zakaa (zakaa-ai.net): product and service pages, pricing, initiatives, projects, and the digital founder cards. Arabic is the first market; English is served alongside it. No framework, no application server.
 
 ## Stack
