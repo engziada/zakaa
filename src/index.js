@@ -29,6 +29,23 @@ export default {
       return chat.fetch(request, env);
     }
 
+    // Country for the price display: Egypt shows the EGP price, everywhere else
+    // the USD price. Cloudflare resolves the country from the visitor's IP, so
+    // a VPN or a foreign mobile network reads as that country. A country we
+    // cannot resolve (XX, Tor, no cf object) comes back as null and the page
+    // shows both prices.
+    if (url.pathname === "/api/geo") {
+      const raw = (request.cf && request.cf.country) || "";
+      const country = /^[A-Z]{2}$/.test(raw) && raw !== "XX" ? raw : null;
+      return new Response(JSON.stringify({ country }), {
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          vary: "CF-IPCountry",
+        },
+      });
+    }
+
     if (url.pathname === "/ar" || url.pathname === "/ar/" || url.pathname === "/ar/index.html" || url.pathname === "/index.html") {
       url.pathname = "/";
       return Response.redirect(url, 301);
