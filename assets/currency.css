@@ -44,3 +44,11 @@ html[data-currency="USD"] .c-egp { display: none !important; }
 .pay-block p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
 .pay-block p:last-child { margin-bottom: 0; }
 .pay-block a { color: inherit; }
+
+/* Sentence that stands where the payment block used to be. */
+.pay-note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: .9;
+}
