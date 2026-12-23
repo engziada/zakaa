@@ -1,4 +1,5 @@
 import chat from "./chat.js";
+import trial from "./trial-request.js";
 
 /**
  * The visitor's language from Accept-Language, or null when the header does not
@@ -24,6 +25,10 @@ function prefersArabic(header) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname.startsWith("/api/erp360/trial/")) {
+      return trial.fetch(request, env);
+    }
 
     if (url.pathname === "/api/chat") {
       return chat.fetch(request, env);

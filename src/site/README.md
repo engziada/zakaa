@@ -80,3 +80,65 @@ order inside a tag, self-closing form only) or `changed`.
   `labels`, the way `skip` and `cta` already do.
 - The generators in `scripts/*.py` are retired. They wrote the same pages
   directly, which is what left the footer duplicated in 46 files.
+
+## ERP360 business trial requests
+
+The ERP360 pages have a private-company trial form. This does **not** create a
+tenant or start the 30-day clock. It stores a request, asks the applicant to
+verify their email, then notifies the configured operator for manual approval.
+The verified email will be the owner login in the separate ERP provisioning
+flow; no password or payment information belongs on this form.
+
+Enable the feature in the deployment environment only after configuring:
+
+- A dedicated D1 database with the `TRIAL_REQUESTS` Worker binding. Add its
+  actual D1 database name and ID to the deployment's `d1_databases` configuration,
+  and apply `migrations/0001_erp360_trial_requests.sql`. Use a separate database
+  in preview/staging; do not point previews at production customer records.
+- `TRIAL_PUBLIC_ORIGIN`: the exact canonical origin of that environment,
+  without trailing slash. `TRIAL_TURNSTILE_SITE_KEY` is the public key for an
+  allowed hostname, and `TRIAL_TURNSTILE_SECRET_KEY` its server-side secret.
+  Configure a Cloudflare rate limit for the public request endpoint in addition
+  to its bot check. The application keeps one open request per normalized email;
+  an operator must check company identity and previous trials before approval.
+- `RESEND_API_KEY` (sending-only secret), `TRIAL_FROM_EMAIL` (a verified
+  sender identity) and `TRIAL_NOTIFY_EMAIL` (the authorized operator inbox).
+  Store these settings in the Worker environment, not in source or browser JS.
+- Optional automatic WhatsApp notification: `TRIAL_WA_API_VERSION`,
+  `TRIAL_WA_PHONE_ID`, `TRIAL_WA_RECIPIENT`, `TRIAL_WA_TOKEN`,
+  `TRIAL_WA_TEMPLATE` and `TRIAL_WA_LANGUAGE`. The approved template needs
+  one body parameter, the request reference. Use the operator's opted-in
+  recipient number. If this isn't configured, the applicant can use the
+  separately labeled click-to-chat link after verification. That is **not**
+  equivalent to automatic WhatsApp delivery.
+
+Until the binding and mandatory configuration are available, the form fails
+closed and shows an unavailable message rather than falsely claiming a request
+was sent. The endpoint accepts only requests from the configured origin, has
+bounded payloads, validates inputs and verifies Turnstile server-side.
+Verification links expire after 24 hours; clicking a link alone on GET does
+not send an operator email. The explicit confirmation action is safe to retry
+with the same reference, and the notification uses a Resend idempotency key.
+Never log, forward or paste verification tokens. Operator notifications carry
+only data entered by the applicant. Keep this data access-restricted and
+apply a retention/cleanup policy for rejected and stale unverified requests.
+
+### Verification checklist
+
+1. In an isolated preview with real, authorized test credentials and synthetic
+   business data, start at the homepage in Arabic and English. Open ERP360,
+   select the business trial and submit the form.
+2. Verify the applicant receives the email, not merely an API acceptance.
+   Confirm it with the button. Check that the exact reference appears in the
+   authorized operator inbox. For WhatsApp, check the same reference on the
+   authorized receiving phone; provider acceptance isn't delivery.
+3. Verify D1 stores one request, verified timestamp, and provider message IDs;
+   duplicate submissions, bot/malformed input, expired links and provider
+   failures must not create tenants or misreport success.
+4. Only after this test and operator approval should the new route be enabled
+   for production. The separate ERP360 invitation, owner-selected password,
+   company-level approval and paid subscription continuity still require
+   their own UAT.
+
+Run `npm test`. The D1 SQL integration tests use Node's built-in SQLite
+adapter when available (Node 22.13 or newer); the production Worker uses D1.
