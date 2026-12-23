@@ -22,3 +22,5 @@ tests
 /scripts/**
 index_old*.html
 zakaa-portfolio-selected.html
+
+migrations/
