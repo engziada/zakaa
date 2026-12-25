@@ -238,3 +238,12 @@ html[dir="rtl"] .quote .quote-name { letter-spacing: 0; font-size: 14px; }
   .guarantee-band { padding: 22px 20px; }
   .guarantee-line { font-size: 18px; }
 }
+
+/* Company-facts table on the about pages. The plan table keeps a 620px
+   minimum width elsewhere, which hides the registered address behind a
+   sideways scroll on a phone; here each label sits above its value. */
+@media (max-width: 760px) {
+  #entity .plan-table { min-width: 0; }
+  #entity .plan-table tbody th,
+  #entity .plan-table tbody td { display: block; width: 100%; }
+}

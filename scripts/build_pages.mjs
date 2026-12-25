@@ -208,7 +208,7 @@ export function renderPage(page, site) {
     bodyAttrs: ctx.bodyAttrs,
     head: injectIdentity(page.head, site),
     header: render(headerTpl, ctx),
-    content: page.content,
+    content: render(page.content, ctx),
     footer: render(footerTpl, ctx),
     tail: page.tail,
   });

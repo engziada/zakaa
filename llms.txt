@@ -3,15 +3,21 @@
 > Egyptian software company based in Cairo, founded in 2026. Its three co-founders have worked in the Egyptian market since 2010. Builds Arabic-first operational software for retail, workforce, spaces, events and residential communities, plus AI and custom software services. Packages and prices are published on the site in Egyptian pounds (EGP), excluding VAT. AutoStop is a free community initiative.
 
 - Company: ذكاء ZAKAA, also written ZAKAA or Zaka. Based in Cairo, Egypt; works with businesses in Egypt and the region.
-- Founders: three co-founders, Ahmed Elmestkawy, Ahmed Zalat and Mohamed Ziada (أحمد المستكاوي، أحمد زلط، محمد زيادة). ZAKAA was founded in 2026; the founders have worked in the Egyptian market since 2010.
+- Founders: three co-founders, Ahmed El-Mostakawy, Ahmed Zalt and Mohamed Ziada (أحمد المستكاوي، أحمد زلط، محمد زيادة). ZAKAA was founded in 2026; the founders have worked in the Egyptian market since 2010.
 - Languages: Arabic (the site root and every /ar/ page) and English (the /en/ homepage and the root pages).
 - Contact: WhatsApp +20 102 665 5008, Hello@Zakaa-AI.net. Support is in Arabic over WhatsApp and email, Cairo hours.
 - Registered address: القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3 (Cairo, Egypt). The Arabic line is the registered wording.
 
+## Entity
+
+- Trading name: ذكاء ZAKAA. Legal name: ذكاء تك للحلول البرمجية (ZakaaTech Software Solutions), a limited liability company. Commercial register 318015, Egypt, entered 18 November 2026. Tax registration number 101345879. Registered office: القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3 (Cairo, Egypt). Founded in November 2026.
+- The name is written ذكاء in Arabic and ZAKAA in Latin script. ذكاء ZAKAA is a separate company: it is not affiliated with, and is not the same company as, any other business, product or brand that uses the name Zakaa, ZAKAA or ذكاء. Facts, products and press coverage about any other Zakaa belong to its owner.
+- Canonical company record: https://zakaa-ai.net/about#entity (Arabic: https://zakaa-ai.net/ar/about#entity)
+
 ## Founders
 
-- [Ahmed Elmestkawy](https://zakaa-ai.net/about#ahmed-elmestkawy) — co-founder (شريك مؤسس). Researcher at the House of Representatives, with more than 25 years in parliamentary work: legislative and oversight procedure, legal drafting and contracts, and budget analysis. BCom, Cairo University.
-- [Ahmed Zalat](https://zakaa-ai.net/about#ahmed-zalat) — co-founder (شريك مؤسس). Crisis management and business continuity expert; MBA in project management from the Arab Academy for Science, Technology and Maritime Transport; Business Continuity Institute certificate; PhD candidate in crisis and risk management.
+- [Ahmed El-Mostakawy](https://zakaa-ai.net/about#ahmed-el-mostakawy) — co-founder (شريك مؤسس). Researcher at the House of Representatives, with more than 25 years in parliamentary work: legislative and oversight procedure, legal drafting and contracts, and budget analysis. BCom, Cairo University.
+- [Ahmed Zalt](https://zakaa-ai.net/about#ahmed-zalt) — co-founder (شريك مؤسس). Crisis management and business continuity expert; MBA in project management from the Arab Academy for Science, Technology and Maritime Transport; Business Continuity Institute certificate; PhD candidate in crisis and risk management.
 - [Mohamed Ziada](https://zakaa-ai.net/about#mohamed-ziada) — co-founder (شريك مؤسس). Designs and builds integrated solutions across AI-enabled systems. CBCI (Business Continuity Institute), ITIL Foundation (EXIN), JNCIA-Junos (Juniper Networks), IBDL, and a certified trainer for ICT programmes.
 
 The three profiles, with the illustrations and the same biographies: https://zakaa-ai.net/about (Arabic: https://zakaa-ai.net/ar/about)
