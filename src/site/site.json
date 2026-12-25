@@ -164,7 +164,7 @@
         }
       ],
       "description": "Egyptian software company based in Cairo, founded by three co-founders who have worked in the Egyptian market since 2010. Builds Arabic-first operational software for retail, workforce, spaces, events and residential communities, and delivers AI and custom software services.",
-      "disambiguatingDescription": "ذكاء ZAKAA is the trading name of ذكاء تك للحلول البرمجية (ZakaaTech Software Solutions), commercial register 318015, founded in Cairo in November 2026 by Ahmed ElMestkawy, Ahmed Zalt and Mohamed Ziada. It is a separate company, not affiliated with any other business, product or brand that uses the name Zakaa, ZAKAA or ذكاء.",
+      "disambiguatingDescription": "ذكاء ZAKAA is the trading name of ذكاء تك للحلول البرمجية (ZakaaTech Software Solutions), commercial register 318015, founded in Cairo in November 2026 by Ahmed ElMestkawy, Ahmed Zalat and Muhammad Ziada. It is a separate company, not affiliated with any other business, product or brand that uses the name Zakaa, ZAKAA or ذكاء.",
       "email": "Hello@Zakaa-AI.net",
       "telephone": "+201026655008",
       "address": {
@@ -204,13 +204,13 @@
         },
         {
           "@type": "Person",
-          "name": "Mohamed Ziada",
+          "name": "Muhammad Ziada",
           "alternateName": "محمد زيادة",
           "jobTitle": [
             "Co-founder",
             "شريك مؤسس"
           ],
-          "url": "https://zakaa-ai.net/about#mohamed-ziada",
+          "url": "https://zakaa-ai.net/about#muhammad-ziada",
           "worksFor": {
             "@id": "https://zakaa-ai.net/#organization"
           },

@@ -363,7 +363,7 @@ test('llms.txt describes the company, the products and the Arabic pages', async 
 
 test('llms.txt names the three founders and the market-experience line in both languages', async () => {
   const llms = await readFile(new URL('../llms.txt', import.meta.url), 'utf8');
-  for (const name of ['Ahmed ElMestkawy', 'Ahmed Zalt', 'Mohamed Ziada']) {
+  for (const name of ['Ahmed ElMestkawy', 'Ahmed Zalat', 'Muhammad Ziada']) {
     assert.ok(llms.includes(name), `llms.txt: founder ${name} missing`);
   }
   for (const name of ['أحمد المستكاوي', 'أحمد زلط', 'محمد زيادة']) {
