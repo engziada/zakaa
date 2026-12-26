@@ -10,6 +10,10 @@
 export const FIXED = new Map([
   [1490, 79],
   [14900, 790],
+  // Module prices take the catalogue's own dollar figures, never arithmetic:
+  // the customer must not be quoted one number and invoiced another.
+  [1290, 68], // Contracting, Manufacturing
+  [240, 12],  // e-invoicing (ETA)
 ]);
 
 export const RATIO = 18.5;
