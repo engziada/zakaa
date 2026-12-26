@@ -15,6 +15,7 @@ html[data-theme="dark"] .price-from{color:var(--copper-radiant)}
 .plan-split .eyebrow{margin:0}
 .plan-split h3{margin:0;font-size:19px;letter-spacing:.01em}
 .plan-split p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.price-grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .price-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:22px 20px;background:var(--white)}
 .price-card.featured{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}
 .price-card h3{margin:0 0 4px;font-size:16px;letter-spacing:.01em}
