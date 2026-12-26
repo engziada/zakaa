@@ -1,54 +1,7 @@
 /* Country-based currency display.
-   Every price is in the HTML twice: .c-egp and .c-usd. The visitor's country
-   decides which one shows (set by /assets/currency.js from /api/geo), and the
-   switcher under the price lets them override it. With no country and no
-   override, both show, so nobody is shown a price they cannot pay. */
-html[data-currency="EGP"] .c-usd,
-html[data-currency="USD"] .c-egp { display: none !important; }
-
-.c-switch-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  font-size: 12px;
-  line-height: 1.4;
-  opacity: .9;
-}
-
-.c-switch-row .c-switch-label { margin-inline-end: 2px; }
-
-.c-switch-row button {
-  font: inherit;
-  padding: 2px 10px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  opacity: .55;
-}
-
-.c-switch-row button.is-on { opacity: 1; font-weight: 700; }
-.c-switch-row button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-
-.pay-block {
-  margin-top: 20px;
-  padding: 16px 18px;
-  border: 1px solid rgba(127, 127, 127, .35);
-  border-radius: 14px;
-}
-
-.pay-block h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: .02em; }
-.pay-block p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
-.pay-block p:last-child { margin-bottom: 0; }
-.pay-block a { color: inherit; }
-
-/* Sentence that stands where the payment block used to be. */
-.pay-note {
-  margin-top: 16px;
-  font-size: 14px;
-  line-height: 1.6;
-  opacity: .9;
-}
+   Every price is in the HTML twice: .c-egp and .c-usd. /assets/currency.js asks
+   the Worker for the visitor's country and sets data-currency on <html>: Egypt
+   gets "EGP", every other country and an unreadable one gets "USD". With no
+   attribute yet, the dollar price is the one that shows. */
+html[data-currency="EGP"] .c-usd { display: none !important; }
+html:not([data-currency="EGP"]) .c-egp { display: none !important; }
