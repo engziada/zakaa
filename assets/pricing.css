@@ -11,12 +11,14 @@ html[data-theme="dark"] .price-from{color:var(--copper-radiant)}
 .plain-list.check li{padding-inline-start:24px;position:relative}
 .plain-list.check li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--copper);font-weight:700}
 .price-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}
+.price-grid.single{grid-template-columns:minmax(0,440px)}
 .price-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:22px 20px;background:var(--white)}
 .price-card.featured{border-color:var(--copper);box-shadow:inset 0 0 0 1px var(--copper)}
 .price-card h3{margin:0 0 4px;font-size:16px;letter-spacing:.01em}
 .price-card .price-amount{margin:10px 0 2px;font-size:27px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
 .price-card .price-per{margin:0;font-size:12px;color:var(--muted)}
 .price-card .price-annual{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;min-height:34px}
+.price-card .price-terms{margin:12px 0 18px;font-size:13.5px;line-height:1.65}
 .price-list{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:9px;font-size:13px;line-height:1.5}
 .price-list li{padding-inline-start:18px;position:relative}
 .price-list li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--copper);font-size:12px}
