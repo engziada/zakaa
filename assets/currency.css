@@ -1,7 +1,13 @@
 /* Country-based currency display.
    Every price is in the HTML twice: .c-egp and .c-usd. /assets/currency.js asks
    the Worker for the visitor's country and sets data-currency on <html>: Egypt
-   gets "EGP", every other country and an unreadable one gets "USD". With no
-   attribute yet, the dollar price is the one that shows. */
+   gets "EGP", every other country and an unreadable one gets "USD".
+   Until that attribute lands neither price is painted, so an Egyptian visitor
+   never sees a dollar figure flash past on the way to the pound one. The dollar
+   price shows itself after 1.2s regardless, so a visitor without JavaScript, or
+   with a geo lookup that never answers, still sees a price. */
 html[data-currency="EGP"] .c-usd { display: none !important; }
-html:not([data-currency="EGP"]) .c-egp { display: none !important; }
+html[data-currency="USD"] .c-egp { display: none !important; }
+html:not([data-currency]) .c-egp { visibility: hidden; }
+html:not([data-currency]) .c-usd { visibility: hidden; animation: c-show-usd 0s linear 1.2s forwards; }
+@keyframes c-show-usd { to { visibility: visible; } }
