@@ -225,7 +225,7 @@ export function renderPage(page, site) {
   const layoutName = page.front.layout || 'page';
   const layoutTpl = readText(join(SITE_DIR, 'layouts', `${layoutName}.html`)).replace(/\n+$/, '\n');
 
-  return render(layoutTpl, {
+  const html = render(layoutTpl, {
     lang: ctx.lang,
     dir: ctx.dir,
     theme: ctx.theme,
@@ -237,6 +237,30 @@ export function renderPage(page, site) {
     contactForm: render(formTpl, ctx),
     tail: page.tail,
   });
+  return withWaFallback(html, ctx.wa, ctx.lang);
+}
+
+/**
+ * The contact CTA without JavaScript.
+ *
+ * Every CTA with data-contact opens the dialog when the script runs. Without
+ * it the link's own href is all a visitor has, and a bare wa.me link lands them
+ * in an empty chat: the message the owner complained about. Pages that carry
+ * their own ?text= keep it; a bare one gets one line in the page's language, so
+ * the fallback still says what the visitor came for.
+ */
+const WA_FALLBACK = {
+  en: 'Hello ذكاء ZAKAA, I would like to talk about my business.',
+  ar: 'مرحباً ذكاء، عايز أتكلم معاكم بخصوص شغلي.',
+};
+
+function withWaFallback(html, wa, lang) {
+  const bare = `href="${wa}"`;
+  const text = `?text=${encodeURIComponent(WA_FALLBACK[lang] || WA_FALLBACK.en)}`;
+  const filled = `${bare.slice(0, -1)}${text}"`;
+  return html.replace(/<a\b[^>]*>/g, (tag) =>
+    tag.includes('data-contact') && tag.includes(bare) ? tag.replace(bare, filled) : tag,
+  );
 }
 
 export function build({ check = false } = {}) {

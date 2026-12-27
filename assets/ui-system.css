@@ -260,3 +260,18 @@ html[data-theme="light"] .brand-word { filter: invert(1); }
 @media (max-width: 999px) {
   :is(.nav-cta, .catalog-site .nav-cta) { display: none; }
 }
+
+/* ==========================================================================
+   The action row inside a product card.
+
+   A card carries the link to the product page and the contact CTA that opens
+   the dialog with that product attached. Both are the same button, the second
+   in outline, and they wrap onto a second line instead of shrinking when the
+   column is narrow.
+   ========================================================================== */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
