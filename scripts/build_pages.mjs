@@ -131,6 +131,15 @@ function withBase(base, href) {
 export function buildContext(front, site) {
   const labels = front.labels === 'ar' ? 'ar' : 'en';
   const brand = site.brand;
+  const contact = site.contact;
+  if (!contact || !contact.whatsapp || !contact.phone) {
+    throw new Error('site.json: a "contact" block with whatsapp and phone is required');
+  }
+  if (site.schema.organization.telephone !== contact.phone) {
+    throw new Error(
+      `site.json: schema telephone ${site.schema.organization.telephone} and contact phone ${contact.phone} disagree`,
+    );
+  }
   const base = front.base ?? '';
   const overrides = front.overrides || {};
 
@@ -163,6 +172,18 @@ export function buildContext(front, site) {
     bodyAttrs: front.bodyAttrs || '',
     brand,
     brandLabel: `${brand} home`,
+    // The wordmark crop: the Arabic ink on the Arabic pages, the Latin one on
+    // the English pages, both white ink on transparent.
+    wordmark:
+      labels === 'ar'
+        ? { src: '/assets/brand-word-ar.png', width: 634, height: 390 }
+        : { src: '/assets/brand-word-en.png', width: 638, height: 231 },
+    // One contact number for the whole site: every WhatsApp and telephone link
+    // is built from site.json, never typed into a page.
+    wa: `https://wa.me/${contact.whatsapp}`,
+    tel: `tel:${contact.phone}`,
+    contactPhone: contact.phone,
+    contactDisplay: contact.display || contact.phone,
     navLabel: site.navLabel,
     skipLabel: site.skip[labels],
     ctaHref: front.cta,

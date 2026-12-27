@@ -1,5 +1,10 @@
 {
   "brand": "ذكاء ZAKAA",
+  "contact": {
+    "whatsapp": "201026655008",
+    "phone": "+201026655008",
+    "display": "+20 102 665 5008"
+  },
   "navLabel": "Main navigation",
   "nav": [
     {
@@ -7,12 +12,6 @@
       "href": "/products",
       "en": "Products",
       "ar": "المنتجات"
-    },
-    {
-      "key": "pricing",
-      "href": "/pricing",
-      "en": "Prices",
-      "ar": "الأسعار"
     },
     {
       "key": "services",
@@ -46,7 +45,6 @@
       "about",
       "entity",
       "services",
-      "pricing",
       "products",
       "academy",
       "initiatives",
@@ -72,11 +70,6 @@
         "href": "/products",
         "en": "Products",
         "ar": "المنتجات"
-      },
-      "pricing": {
-        "href": "/pricing",
-        "en": "Prices",
-        "ar": "الأسعار"
       },
       "academy": {
         "href": "/academy",

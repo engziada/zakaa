@@ -1,4 +1,5 @@
 import chat from "./chat.js";
+import { countryFrom, withCurrency } from "./currency.js";
 
 /**
  * The visitor's language from Accept-Language, or null when the header does not
@@ -29,11 +30,12 @@ export default {
       return chat.fetch(request, env);
     }
 
-    // Country for the price display: Egypt shows the EGP price, everywhere else
-    // the USD price. Cloudflare resolves the country from the visitor's IP, so
-    // a VPN or a foreign mobile network reads as that country. A country we
-    // cannot resolve (XX, Tor, no cf object) comes back as null and the page
-    // shows both prices.
+    // Country for the price display, for a page that somehow arrived without
+    // the attribute below: Egypt is the EGP price, everywhere else the USD
+    // price. Cloudflare resolves the country from the visitor's IP, so a VPN or
+    // a foreign mobile network reads as that country. A country we cannot
+    // resolve (XX, Tor, no cf object) comes back as null and the caller shows
+    // dollars.
     if (url.pathname === "/api/geo") {
       const raw = (request.cf && request.cf.country) || "";
       const country = /^[A-Z]{2}$/.test(raw) && raw !== "XX" ? raw : null;
@@ -107,6 +109,9 @@ export default {
       }
     }
 
-    return env.ASSETS.fetch(request);
+    // Every page leaves the edge with its currency already decided, so the
+    // first paint shows one price and nothing is hidden or swapped afterwards.
+    const assetResponse = await env.ASSETS.fetch(request);
+    return withCurrency(assetResponse, countryFrom(request));
   },
 };

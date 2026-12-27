@@ -106,3 +106,11 @@ html[data-theme="light"] .catalog-site:has(main > #home) .catalog-card:is(:hover
 .catalog-site .header .brand-art { width: 56px; }
 .catalog-site .header .brand { min-width: 56px; }
 @media(max-width:760px){ .catalog-site .header .brand-art { width: 46px; } .catalog-site .header .brand { min-width: 46px; } }
+
+/* Services page: the build process sits inside the development section, so it
+   needs its own spacing now that it is not a top-level section. */
+.phase-block { margin-block-start: 64px; }
+
+/* A section with one card keeps the same card width as a section with two. */
+.catalog-grid.is-single { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .catalog-grid.is-single { grid-template-columns: 1fr; } }

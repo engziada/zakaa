@@ -1,0 +1,262 @@
+/* ==========================================================================
+   One control system for every page.
+
+   Three radii and nothing else:
+     --r-ctl   6px   anything a visitor presses (primary, secondary, compact,
+                     nav controls)
+     --r-pill  999px reading labels, never buttons (price badge, step tag,
+                     package tag, bento badge)
+     --r-card  12px  surfaces (cards and panels)
+   Plus one focus ring and one disabled state, so a page cannot invent its own.
+
+   Loaded last, from layouts/page.html, after the page stylesheets. The
+   :is(...) lists repeat the selectors that compete for each element so this
+   file wins on specificity as well as on order.
+   ========================================================================== */
+:root {
+  --r-ctl: 6px;
+  --r-pill: 999px;
+  --r-card: 12px;
+
+  --ctl-h: 52px;
+  --ctl-pad: 22px;
+  --ctl-font: 14px;
+
+  --header-bg: rgba(12, 9, 7, .88);
+}
+html[data-theme="light"] { --header-bg: rgba(250, 247, 242, .92); }
+
+/* --- primary and secondary: one box, the fill is the only difference ----- */
+:is(.btn, .catalog-site .btn, .catalog-site .hero .btn, .price-card .btn, .catalog-site .plan-card .btn, .plan-card .btn, .plan-hero .hero-buttons .btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--ctl-h);
+  padding: 0 var(--ctl-pad);
+  border-radius: var(--r-ctl);
+  font-size: var(--ctl-font);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* compact: the same button inside a card, where the column is tight */:is(.spec-box, .catalog-card, .plan-card, .price-card, .offer-card, .sector-card, .strip-card, .quote) :is(.btn, .catalog-site .btn) {
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+/* secondary: the same box as the primary button, outline instead of fill.
+   The catalog stylesheet paints every .btn in copper, which is what turned
+   every secondary button on the site into a second primary. */
+:is(.btn.outline, .catalog-site .btn.outline, .catalog-site .hero .btn.outline) {
+  background: transparent;
+  background-image: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: none;
+}
+:is(.btn.outline, .catalog-site .btn.outline, .catalog-site .hero .btn.outline):hover {
+  background: color-mix(in srgb, var(--copper) 12%, transparent);
+  background-image: none;
+  border-color: var(--copper);
+  color: var(--copper-deep);
+  box-shadow: none;
+}
+html[data-theme="dark"] :is(.btn.outline, .catalog-site .btn.outline):hover {
+  color: var(--copper-radiant);
+}
+
+/* nav controls: shorter than a page button, same radius */
+:is(.nav-cta) {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 12px;
+  border-radius: var(--r-ctl);
+}:is(.lang) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--r-ctl);
+}
+:is(.theme-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+}
+/* the menu button keeps the display its breakpoints give it: hidden on desktop,
+   shown below 760px. Only its box is set here. */
+:is(.menu) {
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  border-radius: var(--r-ctl);
+}
+:is(.reduce-motion, .motion-toggle) {
+  border-radius: var(--r-ctl);
+}
+
+/* --- labels stay pills: they are read, not pressed ----------------------- */
+:is(.bento-badge, .step-meta, .catalog-site .plan-card .plan-badge, .plan-badge) {
+  border-radius: var(--r-pill);
+}
+
+/* One price shape on every page: the same badge the product pages carry, so a
+   price is never a bare line on one page and a pill on the next. */
+:is(.price-from, .price-card .price-from) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  border: 1px solid var(--copper);
+  color: var(--copper-deep);
+  border-radius: var(--r-pill);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.45;
+}
+
+/* --- surfaces ----------------------------------------------------------- */
+:is(.spec-box, .catalog-card, .plan-card, .price-card, .offer-card, .sector-card, .step-card, .quote, .phase-card, .matrix-container, .why) {
+  border-radius: var(--r-card);
+}
+
+/* --- one focus ring, one disabled state --------------------------------- */
+:is(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+:is(.btn, .nav-cta, button)[disabled],
+:is(.btn, .nav-cta, button)[aria-disabled="true"],
+:is(.btn, .nav-cta).is-disabled {
+  opacity: .45;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+:is(.btn, .nav-cta)[disabled]:hover,
+:is(.btn, .nav-cta).is-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Header: the wordmark hangs from the bar.
+
+   The bar is 86px. The wordmark is 100px tall (Arabic) / 92px (English) and
+   starts 12px / 18px down, so its lower edge sits 26px / 24px below the bar.
+   Nothing is drawn under it: no plate, no border, no fade, and nothing on the
+   header or the nav may clip it.
+
+   The gap in the hairline is not a number. The brand box carries 14px of
+   padding on each side, so the hairline stops exactly where that box starts
+   and resumes where it ends; change the wordmark and the gap follows.
+   ========================================================================== */
+.header {
+  position: relative;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  overflow: visible;
+}
+:is(.nav, .catalog-site .nav) {
+  height: 86px;
+  min-height: 86px;
+  align-items: center;
+  overflow: visible;
+}
+:is(.brand, .catalog-site .brand, html[dir="rtl"] .brand, html[dir="ltr"] .brand) {
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-inline-start: -14px;
+  padding-inline: 14px;
+  gap: 0;
+}
+.brand-word {
+  display: block;
+  width: auto;
+  height: 100px;
+  max-width: none;
+  margin-block-start: 12px;
+  mix-blend-mode: normal;
+  filter: none;
+}
+html[dir="ltr"] .brand-word {
+  height: 92px;
+  margin-block-start: 18px;
+}
+/* The crops are white ink on transparent: on the light bar they are inverted
+   so the same crop reads dark instead of vanishing. */
+html[data-theme="light"] .brand-word { filter: invert(1); }
+
+/* the 2px patch sits on the hairline, behind the ink: that is the gap */
+:is(.brand, .catalog-site .brand)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--header-bg);
+  z-index: -1;
+}
+
+@media (max-width: 1024px) {
+  :is(.nav, .catalog-site .nav) {
+    height: 80px;
+    min-height: 80px;
+  }
+  .brand-word {
+    height: 84px;
+    margin-block-start: 8px;
+  }
+  html[dir="ltr"] .brand-word {
+    height: 76px;
+    margin-block-start: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  :is(.nav, .catalog-site .nav) {
+    height: 76px;
+    min-height: 76px;
+  }
+  .brand-word {
+    height: 56px;
+    margin-block-start: 10px;
+  }
+  html[dir="ltr"] .brand-word {
+    height: 50px;
+    margin-block-start: 13px;
+  }
+}
+
+/* ==========================================================================
+   Nav visibility at the tablet width.
+
+   The approved shape keeps the language switch and the contact button usable
+   at 1024, where the two older stylesheets hide the button (1100 and 1050).
+   Below 1000 the row runs out of room and the menu button takes over.
+   ========================================================================== */
+@media (min-width: 1000px) {
+  :is(.nav-cta, .catalog-site .nav-cta) { display: inline-flex; }
+}
+@media (max-width: 999px) {
+  :is(.nav-cta, .catalog-site .nav-cta) { display: none; }
+}

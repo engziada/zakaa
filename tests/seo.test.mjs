@@ -150,7 +150,7 @@ test('Arabic priority pages share navigation and persist the selected theme', as
     const html = await readFile(new URL(`../${file}`, import.meta.url), 'utf8');
     const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
     assert.ok(header, `${file}: header missing`);
-    for (const href of ['/', '/ar/about', '/ar/services', '/ar/products', '/ar/pricing', '/ar/academy']) {
+    for (const href of ['/', '/ar/about', '/ar/services', '/ar/products', '/ar/academy']) {
       assert.ok(header.includes(`href="${href}"`), `${file}: navigation link ${href} missing`);
     }
     assert.match(header, /id="theme-toggle"/, `${file}: theme control missing`);
