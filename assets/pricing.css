@@ -116,4 +116,4 @@ html[dir="rtl"] .catalog-site .plan-card .plan-term{font-size:11.5px}
 html[dir="rtl"] .catalog-site .plan-card .plan-save{letter-spacing:0;font-size:11.5px;text-transform:none}
 html[dir="rtl"] .catalog-site .plan-card .plan-adds-head{font-size:11px}
 @media(max-width:900px){.catalog-site .plan-grid{grid-template-columns:1fr}.catalog-site .plan-card .plan-num{font-size:38px}}
-@media(max-width:620px){.catalog-site .plan-card{padding:22px 18px}.catalog-site .plan-card .plan-none{font-size:11.5px}}
+@media(max-width:620px){.catalog-site .plan-card{padding:22px 18px}.catalog-site .plan-card .plan-none{font-size:11.5px}.catalog-site .plan-card .plan-save{max-width:100%;font-size:10.5px;letter-spacing:0;overflow-wrap:anywhere}}
