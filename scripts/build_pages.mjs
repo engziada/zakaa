@@ -174,8 +174,10 @@ export function buildContext(front, site) {
     brandLabel: `${brand} home`,
     // The wordmark crop: the Arabic ink on the Arabic pages, the Latin one on
     // the English pages, both white ink on transparent.
+    // Keyed on the page's own language, not on the header labels: the Arabic
+    // home page carries English header strings but is an Arabic page.
     wordmark:
-      labels === 'ar'
+      front.lang === 'ar'
         ? { src: '/assets/brand-word-ar.png', width: 634, height: 390 }
         : { src: '/assets/brand-word-en.png', width: 638, height: 231 },
     // One contact number for the whole site: every WhatsApp and telephone link
@@ -217,6 +219,7 @@ export function renderPage(page, site) {
   const ctx = buildContext(page.front, site);
   const headerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-header.html'));
   const footerTpl = readTemplate(join(SITE_DIR, 'partials', 'site-footer.html'));
+  const formTpl = readTemplate(join(SITE_DIR, 'partials', 'contact-form.html'));
   // a page picks its skeleton with front matter "layout": "card" -> layouts/card.html
   // the layout keeps its single trailing newline: the built pages end with one
   const layoutName = page.front.layout || 'page';
@@ -231,6 +234,7 @@ export function renderPage(page, site) {
     header: render(headerTpl, ctx),
     content: render(page.content, ctx),
     footer: render(footerTpl, ctx),
+    contactForm: render(formTpl, ctx),
     tail: page.tail,
   });
 }

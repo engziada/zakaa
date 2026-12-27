@@ -1,0 +1,68 @@
+/* Contact form: one view, nothing stored.
+   The visitor fills it in, the script composes a short message and hands it to
+   WhatsApp in a new tab. No request leaves this page, no data is saved. */
+.contact-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+.contact-dialog::backdrop { background: rgba(6, 5, 4, .62); backdrop-filter: blur(3px); }
+.contact-form { display: grid; gap: 14px; padding: 22px; margin: 0; }
+.contact-form-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.contact-form-head h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+.contact-form-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+}
+.contact-form-lead { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.contact-form-request {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  border: 1px solid var(--copper);
+  border-radius: var(--r-pill);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--copper-deep);
+}
+.contact-field { display: grid; gap: 6px; }
+.contact-field label { font-size: 13px; font-weight: 600; }
+.contact-field :is(input, textarea) {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  padding: 11px 13px;
+}
+.contact-field textarea { resize: vertical; min-height: 84px; }
+.contact-field :is(input, textarea)[aria-invalid="true"] { border-color: #d9534f; }
+.contact-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; }
+.contact-consent input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; }
+.contact-form-error { margin: 0; color: #d9534f; font-size: 13px; font-weight: 600; }
+.contact-form .btn { width: 100%; }
+.contact-form-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.contact-form-done { display: grid; gap: 10px; font-size: 14px; line-height: 1.6; }
+.contact-form-done p { margin: 0; }
+.contact-form-number { font-weight: 700; font-size: 18px; letter-spacing: .04em; }
+html[data-theme="light"] .contact-dialog { background: #fff; }
