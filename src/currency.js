@@ -34,12 +34,17 @@ export async function withCurrency(response, country) {
   if (!type.includes("text/html")) return response;
 
   const html = await response.text();
-  if (!html.includes("<html") || html.includes("data-currency=")) {
-    return new Response(html, { status: response.status, headers: response.headers });
-  }
 
+  // A page must never be held at the edge: a deploy has to be visible on the
+  // plain URL immediately, so HTML revalidates on every request while the
+  // static assets keep their own caching.
   const headers = new Headers(response.headers);
   headers.set("vary", "CF-IPCountry");
+  headers.set("cache-control", "no-cache");
+
+  if (!html.includes("<html") || html.includes("data-currency=")) {
+    return new Response(html, { status: response.status, headers });
+  }
   const body = html.replace(/<html\s/, `<html data-currency="${currencyFor(country)}" `);
   return new Response(body, { status: response.status, headers });
 }
