@@ -23,3 +23,13 @@ html[data-theme="dark"] .contact-band,
 html[data-theme="dark"] .demo-band {
   background-image: url("/assets/pattern-arabic-dark.svg");
 }
+
+/* Light theme paints the hero and the bands with a background shorthand, so the
+   image needs the same weight there to survive it. */
+html[data-theme="light"] body,
+html[data-theme="light"] body.catalog-site,
+html[data-theme="light"] .hero,
+html[data-theme="light"] .contact-band,
+html[data-theme="light"] .demo-band {
+  background-image: url("/assets/pattern-arabic.svg");
+}
