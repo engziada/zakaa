@@ -114,3 +114,17 @@ html[data-theme="light"] .catalog-site:has(main > #home) .catalog-card:is(:hover
 /* A section with one card keeps the same card width as a section with two. */
 .catalog-grid.is-single { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .catalog-grid.is-single { grid-template-columns: 1fr; } }
+
+/* ---- trust copy on product pages: company line, trial note, one customer quote ---- */
+.company-line { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+.trial-note { margin: 12px 0 0; font-size: 13.5px; line-height: 1.85; color: var(--muted); }
+.hero-proof { margin: 14px 0 12px; font-size: 14.5px; line-height: 1.8; opacity: .82; }
+.product-proof { margin-top: 6px; }
+.product-proof .quote {
+  display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 24px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--white); max-width: 860px;
+}
+.product-proof .quote blockquote { margin: 0; font-size: 15px; line-height: 1.9; }
+.product-proof .quote figcaption { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+.product-proof .quote .quote-name { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+html[dir="rtl"] .product-proof .quote .quote-name { letter-spacing: 0; font-size: 14px; }

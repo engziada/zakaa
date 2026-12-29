@@ -1,0 +1,114 @@
+/* Vertical 9:16 video card in a product page hero. The iframe is not loaded
+   until the visitor presses play: the cover is the video's own YouTube
+   thumbnail, so the page stays light. */
+.product-intro.has-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+}
+.product-intro.has-video .intro-copy { min-width: 0; }
+.product-intro.has-wide-video { grid-template-columns: minmax(0, 1fr) 460px; }
+
+.intro-video {
+  margin: 0;
+  width: 100%;
+  max-width: 300px;
+}
+.intro-video.is-wide { max-width: 460px; }
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b0b0b;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .22);
+}
+.intro-video.is-wide .video-frame { aspect-ratio: 16 / 9; }
+
+.video-facade {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+.video-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .5);
+  border: 1px solid rgba(255, 255, 255, .55);
+  transition: transform .2s ease, background .2s ease;
+}
+.video-play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #fff;
+}
+.video-facade:hover .video-play,
+.video-facade:focus-visible .video-play { transform: scale(1.07); background: rgba(0, 0, 0, .62); }
+
+.video-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 12px;
+  text-align: start;
+}
+.video-kicker { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.video-title { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+
+.video-facade { transition: opacity .35s ease; }
+.video-facade.is-hidden { opacity: 0; }
+
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; }
+.video-frame .video-play { z-index: 2; }
+
+.video-sound {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.video-sound:hover { background: rgba(0, 0, 0, .72); }
+.video-sound svg { width: 17px; height: 17px; display: block; }
+.video-sound .video-sound-on { display: none; }
+.video-sound[aria-pressed="true"] .video-sound-on { display: block; }
+.video-sound[aria-pressed="true"] .video-sound-muted { display: none; }
+
+@media (max-width: 900px) {
+  .product-intro.has-video { grid-template-columns: 1fr; gap: 28px; }
+  .intro-video { max-width: 240px; margin-inline: auto; }
+  .intro-video.is-wide { max-width: 100%; }
+}
