@@ -118,7 +118,7 @@ html[data-theme="light"] .catalog-site:has(main > #home) .catalog-card:is(:hover
 /* ---- trust copy on product pages: company line, trial note, one customer quote ---- */
 .company-line { margin: 14px 0 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
 .trial-note { margin: 12px 0 0; font-size: 13.5px; line-height: 1.85; color: var(--muted); }
-.hero-proof { margin: 14px 0 0; font-size: 14.5px; line-height: 1.8; opacity: .82; }
+.hero-proof { margin: 14px 0 12px; font-size: 14.5px; line-height: 1.8; opacity: .82; }
 .product-proof { margin-top: 6px; }
 .product-proof .quote {
   display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 24px;
