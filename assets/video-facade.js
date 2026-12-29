@@ -52,6 +52,7 @@
         command(iframe, 'unMute');
         command(iframe, 'setVolume', [100]);
         command(iframe, 'playVideo');
+        setTimeout(function () { command(iframe, 'playVideo'); }, 350);
       }
       sound.setAttribute('aria-pressed', on ? 'false' : 'true');
       sound.setAttribute('aria-label', on ? LABEL_ON : LABEL_OFF);
