@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-400 -400 800 800" fill="none" stroke="#bc843f" stroke-width=".65">
+  <defs>
+    <path id="petal" d="M0 -398L132 -164 0 0 -132 -164Z"/>
+    <g id="quarter">
+      <use href="#petal"/><use href="#petal" transform="rotate(10)"/>
+      <use href="#petal" transform="rotate(20)"/><use href="#petal" transform="rotate(30)"/>
+      <use href="#petal" transform="rotate(40)"/><use href="#petal" transform="rotate(50)"/>
+      <use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(70)"/>
+      <use href="#petal" transform="rotate(80)"/>
+    </g>
+  </defs>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>

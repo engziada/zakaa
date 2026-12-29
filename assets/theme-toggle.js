@@ -8,7 +8,7 @@
   const label=ar?(light?'تفعيل الوضع الداكن':'تفعيل الوضع الفاتح'):(light?'Switch to dark theme':'Switch to light theme');
   button.setAttribute('aria-label',label);button.title=label;
   button.setAttribute('aria-pressed',String(!light));
-  document.querySelector('meta[name="theme-color"]').content=light?'#faf8f4':'#090b0e';
+  document.querySelector('meta[name="theme-color"]').content=light?'#faf6ee':'#100b08';
   document.querySelector('meta[name="color-scheme"]').content=light?'light':'dark';
  }
  button.addEventListener('click',()=>{
