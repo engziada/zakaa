@@ -84,3 +84,18 @@
   try { if(!hasLocalizedAlternate){const saved=localStorage.getItem('zakaa-lang');if(['en','ar'].includes(saved))lang=saved;} } catch {}
   setLanguage(lang); document.getElementById('year').textContent=new Date().getFullYear();
 })();
+
+(() => {
+  const header = document.querySelector('.header');
+  if (!header) return;
+
+  // Separate thresholds avoid flicker during small scroll reversals.
+  function syncHeader() {
+    if (window.scrollY > 48) header.classList.add('is-compact');
+    else if (window.scrollY < 12) header.classList.remove('is-compact');
+  }
+
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  window.addEventListener('pageshow', syncHeader);
+})();
