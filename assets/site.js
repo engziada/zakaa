@@ -89,13 +89,39 @@
   const header = document.querySelector('.header');
   if (!header) return;
 
-  // Separate thresholds avoid flicker during small scroll reversals.
-  function syncHeader() {
-    if (window.scrollY > 48) header.classList.add('is-compact');
-    else if (window.scrollY < 12) header.classList.remove('is-compact');
+  // Follow the first part of the scroll instead of flipping between two sizes.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const previewMotion = ['localhost', '127.0.0.1'].includes(location.hostname)
+    && new URLSearchParams(location.search).get('motion') === 'on';
+  const progress = () => Math.max(0, Math.min(1, window.scrollY / 210));
+  let current = progress();
+  let frame = 0;
+  let previous = 0;
+
+  function paint() {
+    header.style.setProperty('--shrink', current.toFixed(4));
+    header.classList.toggle('is-compact', current > 0.5);
   }
 
-  syncHeader();
-  window.addEventListener('scroll', syncHeader, { passive: true });
-  window.addEventListener('pageshow', syncHeader);
+  function update(time) {
+    const target = progress();
+    const elapsed = Math.max(0, Math.min(64, time - previous));
+    previous = time;
+    // With reduced motion, stop as soon as scrolling stops.
+    const ease = reduced.matches && !previewMotion ? 1 : 1 - Math.exp(-elapsed / 115);
+    current += (target - current) * ease;
+    if (Math.abs(target - current) < 0.002) current = target;
+    paint();
+    frame = current === target ? 0 : requestAnimationFrame(update);
+  }
+
+  function schedule() {
+    if (frame || current === progress()) return;
+    previous = performance.now();
+    frame = requestAnimationFrame(update);
+  }
+
+  paint();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('pageshow', schedule);
 })();

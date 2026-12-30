@@ -17,15 +17,15 @@ html[dir=rtl] body.catalog-site {font-family:var(--font-arabic)}
 /* The sticky bar reserves its expanded height so changing state never moves the page. */
 html[data-theme] body .header {
   --bar:86px; --compact-bar:68px; --logo:100px; --compact-logo:58px;
-  --overlap:24px; --height:var(--bar); --compact-scale:.58;
+  --overlap:24px; --shrink:0; --compact-scale:.58;
+  --height:calc(var(--bar) + (var(--compact-bar) - var(--bar)) * var(--shrink));
   --motion:420ms cubic-bezier(.22,.68,.25,1);
   position:sticky;top:0;z-index:30;isolation:isolate;
   margin-bottom:calc(var(--bar) - var(--height));
   background:var(--header-bg);border-bottom:1px solid var(--line);
-  backdrop-filter:blur(18px);transition:margin-bottom var(--motion),box-shadow var(--motion)
+  backdrop-filter:blur(18px);transition:box-shadow var(--motion)
 }
 html[data-theme] body .header.is-compact {
-  --height:var(--compact-bar);
   box-shadow:0 6px 22px #160b0314;border-color:#c28a414f
 }
 html[data-theme] .header::before {
@@ -37,7 +37,7 @@ html[data-theme] .header::before {
 }
 html[data-theme=light] .header::before {opacity:.18}
 html[data-theme] .header .nav {
-  height:var(--height);min-height:0;transition:height var(--motion)
+  height:var(--height);min-height:0
 }
 html[data-theme] .header .brand {
   --ratio:calc(634 / 390);
@@ -48,11 +48,12 @@ html[dir=ltr] .header .brand {--ratio:calc(638 / 231)}
 html[data-theme] .header .brand-word {
   width:auto;height:var(--logo);margin:0;aspect-ratio:var(--ratio);
   position:absolute;inset-inline-start:0;top:0;transform-origin:top left;
-  transform:translateY(calc(var(--bar) + var(--overlap) - var(--logo))) scale(1);
-  transition:transform var(--motion)
+  --expanded-y:calc(var(--bar) + var(--overlap) - var(--logo));
+  --compact-y:calc((var(--compact-bar) - var(--compact-logo)) / 2);
+  transform:translateY(calc(var(--expanded-y) + (var(--compact-y) - var(--expanded-y)) * var(--shrink)))
+            scale(calc(1 + (var(--compact-scale) - 1) * var(--shrink)))
 }
 html[dir=rtl] .header .brand-word {transform-origin:top right}
-html[data-theme] .header.is-compact .brand-word,
 html[data-theme] .header:has(.navlinks.open) .brand-word {
   transform:translateY(calc((var(--height) - var(--compact-logo)) / 2)) scale(var(--compact-scale))
 }
@@ -323,7 +324,7 @@ html[data-theme] .catalog-site .product-preview .strip-card {background:none;bor
   .plan-hero .showcase {max-width:560px;width:100%;justify-self:center}
 }
 
-.footer-socials {display:inline-flex;align-items:center;gap:4px}
+.footer-socials {display:flex;flex-basis:100%;justify-content:center;align-items:center;gap:8px}
 .site-footer .footer-socials .social-link {
   display:grid;place-items:center;width:42px;height:42px;
   color:var(--copper);border-radius:50%;transition:background-color .2s,color .2s
