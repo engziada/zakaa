@@ -17,15 +17,15 @@ html[dir=rtl] body.catalog-site {font-family:var(--font-arabic)}
 /* The sticky bar reserves its expanded height so changing state never moves the page. */
 html[data-theme] body .header {
   --bar:86px; --compact-bar:68px; --logo:100px; --compact-logo:58px;
-  --overlap:24px; --height:var(--bar); --mark:var(--logo);
-  --motion:240ms ease;
+  --overlap:24px; --height:var(--bar); --compact-scale:.58;
+  --motion:420ms cubic-bezier(.22,.68,.25,1);
   position:sticky;top:0;z-index:30;isolation:isolate;
   margin-bottom:calc(var(--bar) - var(--height));
   background:var(--header-bg);border-bottom:1px solid var(--line);
   backdrop-filter:blur(18px);transition:margin-bottom var(--motion),box-shadow var(--motion)
 }
 html[data-theme] body .header.is-compact {
-  --height:var(--compact-bar);--mark:var(--compact-logo);--overlap:0px;
+  --height:var(--compact-bar);
   box-shadow:0 6px 22px #160b0314;border-color:#c28a414f
 }
 html[data-theme] .header::before {
@@ -44,22 +44,28 @@ html[data-theme] .header .brand {
   padding:0;margin:0;width:calc(var(--logo) * var(--ratio));justify-content:center
 }
 html[dir=ltr] .header .brand {--ratio:calc(638 / 231)}
+/* Scale from the reading edge so the wordmark never reflows the links. */
 html[data-theme] .header .brand-word {
-  width:auto;height:var(--mark);margin:0;aspect-ratio:var(--ratio);
-  position:absolute;inset-inline-start:0;bottom:calc(-1 * var(--overlap));
-  transition:height var(--motion),bottom var(--motion)
+  width:auto;height:var(--logo);margin:0;aspect-ratio:var(--ratio);
+  position:absolute;inset-inline-start:0;top:0;transform-origin:top left;
+  transform:translateY(calc(var(--bar) + var(--overlap) - var(--logo))) scale(1);
+  transition:transform var(--motion)
 }
-html[data-theme] .header.is-compact .brand-word {bottom:calc((var(--height) - var(--mark)) / 2)}
-html[data-theme] .header .brand::after {inset-inline:0;display:block}
-html[data-theme] .header.is-compact .brand::after {display:none}
+html[dir=rtl] .header .brand-word {transform-origin:top right}
+html[data-theme] .header.is-compact .brand-word,
+html[data-theme] .header:has(.navlinks.open) .brand-word {
+  transform:translateY(calc((var(--height) - var(--compact-logo)) / 2)) scale(var(--compact-scale))
+}
+html[data-theme] .header .brand::after {inset-inline:0;transition:opacity var(--motion)}
+html[data-theme] .header.is-compact .brand::after {opacity:0}
 html[data-theme] .header .nav-cta {display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:1100px){
-  html[data-theme] body .header {--logo:82px;--overlap:15px;--bar:78px}
+  html[data-theme] body .header {--logo:82px;--compact-scale:calc(58 / 82);--overlap:15px;--bar:78px}
   html[data-theme] .header .nav {gap:12px}
   html[data-theme] .header .nav-actions {gap:6px}
 }
 @media(max-width:900px){
-  html[data-theme] body .header {--bar:68px;--compact-bar:56px;--logo:62px;--compact-logo:42px;--overlap:10px}
+  html[data-theme] body .header {--bar:68px;--compact-bar:56px;--logo:62px;--compact-scale:calc(42 / 62);--compact-logo:42px;--overlap:10px}
   html[data-theme] .header .navlinks {
     inset:100% 0 auto;z-index:2;background:var(--paper);
     max-height:calc(100dvh - var(--height));overflow:auto
@@ -68,7 +74,9 @@ html[data-theme] .header .nav-cta {display:inline-flex;align-items:center;justif
   html[data-theme] .header .menu {display:inline-flex}
   html[data-theme] .header .nav-actions {margin-inline-start:auto}
   html[data-theme] .header .navlinks:not(.open) {display:none}
-  html[data-theme] .header:has(.navlinks.open) .brand-word {bottom:3px;height:var(--compact-logo)}
+  @supports (transform:scale(calc(1px / 1px))){
+    html[data-theme] body .header {--compact-scale:calc(var(--compact-logo) / var(--logo))}
+  }
 }
 @media(max-width:540px){
   html[data-theme] .header .nav {width:94%;gap:6px}
@@ -264,7 +272,7 @@ html[data-theme] .catalog-site .page-intro:not(.has-video)::after {opacity:.13}
 .journey-intro .eyebrow {font-size:16px;color:var(--copper)}
 .journey-intro h2 {font-size:clamp(30px,3vw,48px);line-height:1.24;margin:10px 0}
 .journey-intro p:not(.eyebrow) {font-size:18px;line-height:1.8;color:var(--muted);margin:16px 0}
-.journey .steps-grid {display:block;margin:0}
+.journey .steps-grid {display:block;margin:0;border-top:0}
 html[data-theme] .catalog-site .journey .step-card {
   position:relative;background:none;border:0;box-shadow:none;display:grid;
   min-height:0;grid-template-columns:48px 1fr;gap:4px 16px;align-items:start;padding:16px 0
@@ -313,4 +321,14 @@ html[data-theme] .catalog-site .product-preview .strip-card {background:none;bor
 .showcase .product-preview[hidden] {display:none}
 @media(min-width:901px){
   .plan-hero .showcase {max-width:560px;width:100%;justify-self:center}
+}
+
+.footer-socials {display:inline-flex;align-items:center;gap:4px}
+.site-footer .footer-socials .social-link {
+  display:grid;place-items:center;width:42px;height:42px;
+  color:var(--copper);border-radius:50%;transition:background-color .2s,color .2s
+}
+.footer-socials svg {width:22px;height:22px;fill:currentColor}
+.site-footer .footer-socials .social-link:is(:hover,:focus-visible) {
+  background:var(--copper);color:var(--paper)
 }
