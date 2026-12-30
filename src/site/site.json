@@ -99,12 +99,12 @@
       "registeredAddress": "القاهرة مصر الجديدة ٥٣ ش النزهة ٧ عمارات غرفة A رقم 1 مكتب 3",
       "labels": {
         "tax": {
-          "en": "Tax registration number",
-          "ar": "رقم التسجيل الضريبي"
+          "en": "Tax ID",
+          "ar": "البطاقة الضريبية"
         },
         "commercial": {
-          "en": "Commercial register number",
-          "ar": "رقم السجل التجاري"
+          "en": "Commercial register",
+          "ar": "السجل التجاري"
         },
         "address": {
           "en": "Registered address",
@@ -115,7 +115,7 @@
   },
   "socials": [
     {
-      "label": "LinkedIn Company",
+      "label": "LinkedIn",
       "href": "https://www.linkedin.com/company/zakaa-ai/"
     },
     {

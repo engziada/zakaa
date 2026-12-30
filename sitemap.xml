@@ -350,4 +350,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/retail"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/retail"/>
   </url>
+  <url>
+    <loc>https://zakaa-ai.net/trabeza</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/trabeza"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/trabeza"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/trabeza"/>
+  </url>
+  <url>
+    <loc>https://zakaa-ai.net/ar/trabeza</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zakaa-ai.net/trabeza"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://zakaa-ai.net/ar/trabeza"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zakaa-ai.net/trabeza"/>
+  </url>
 </urlset>

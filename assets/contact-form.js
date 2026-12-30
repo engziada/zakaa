@@ -96,7 +96,7 @@ import { composeMessage, requestChip, whatsappUrl } from './contact-message.js';
 
   function open(trigger) {
     context = {
-      slug: trigger.dataset.request || pageSlug(),
+      slug: (trigger.dataset.request || pageSlug() || "").toLowerCase(),
       kind: trigger.dataset.kind || '',
     };
     const state = { lang: lang(), slug: context.slug, kind: context.kind };

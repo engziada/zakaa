@@ -154,3 +154,97 @@ html[data-theme] .catalog-site .page-intro:not(.has-video)::before {opacity:.13}
   .erp-facts .strip-card h3::before {height:30px;width:30px;background-size:18px}
   .erp-facts .strip-card p {font-size:14px}
 }
+/* Let the glow and geometric lines fade before the hero boundary. */
+html[data-theme] body.catalog-site :is(.page-intro,.hero.plan-hero) {
+  background:var(--paper);border-block:0;box-shadow:none
+}
+html[data-theme] body.catalog-site :is(.page-intro,.hero.plan-hero)::before {
+  inset:0;pointer-events:none;opacity:1;
+  background:radial-gradient(ellipse closest-side,var(--wash),transparent 100%) var(--art-side,100%) center / 72% 100% no-repeat;
+}
+html[data-theme] body.catalog-site :is(.page-intro,.hero.plan-hero)::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(rosette.svg) no-repeat var(--art-side,100%) center / auto 105%;
+  mask-image:radial-gradient(ellipse 46% 50% at var(--art-center,74%) center,#000 22%,transparent 100%);
+  opacity:.23
+}
+html[dir=rtl] {--art-side:0%;--art-center:26%}
+html[data-theme] .catalog-site .page-intro:not(.has-video)::after {opacity:.13}
+.local-demo {display:block;width:100%;aspect-ratio:16/9;background:#100b08;border-radius:16px}
+.local-demo + figcaption {font-size:14px;color:var(--muted);margin-top:8px}
+.erp-intro .showcase .intro-video:not(.is-wide) {max-width:270px}
+.erp-intro .showcase .intro-video.is-wide {max-width:100%}
+.advisory-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}
+.advisory-grid .spec-box {display:flex;flex-direction:column;padding:24px;gap:12px}
+.advisory-grid .spec-box :is(h3,p) {margin:0;line-height:1.6}
+.advisory-grid .spec-box p {color:var(--muted);font-size:16px}
+.advisory-grid .text-link {margin-top:auto}
+#methodology .phase-block {margin:0;padding:0;border:0}
+.site-footer .footer-legal .registration {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.registration span {white-space:nowrap}
+.site-footer .footer-legal {text-align:center}
+.site-footer .footer-legal p {margin:5px 0}
+.catalog-site #main:has(.plan-hero) > .section {padding-block:clamp(26px,3vw,44px);margin:0;min-height:0}
+.catalog-site #main:has(.plan-hero) .section-head {margin-bottom:20px}
+.catalog-site #main .plan-hero {padding-block:38px 40px}
+.strip-grid .strip-card:nth-child(5){--icon:url(icons/table.svg);--tint:#e8b65c22}
+.strip-grid .strip-card:nth-child(6){--icon:url(icons/car.svg);--tint:#83b8fe24}
+.strip-grid .strip-card:nth-child(7){--icon:url(icons/dish.svg);--tint:#ffae7624}
+.strip-grid .strip-card:nth-child(8){--icon:url(icons/pin.svg);--tint:#61dbc524}
+.strip-grid .strip-price {margin-top:auto}
+.strip-grid .strip-card .strip-kicker {font-size:13px;letter-spacing:normal}
+#how {background:linear-gradient(115deg,var(--white),var(--paper));border-block:1px solid var(--line)}
+.journey {display:grid;grid-template-columns:4fr 5fr;gap:7%;align-items:center}
+.journey-intro .eyebrow {font-size:16px;color:var(--copper)}
+.journey-intro h2 {font-size:clamp(30px,3vw,48px);line-height:1.24;margin:10px 0}
+.journey-intro p:not(.eyebrow) {font-size:18px;line-height:1.8;color:var(--muted);margin:16px 0}
+.journey .steps-grid {display:block;margin:0}
+html[data-theme] .catalog-site .journey .step-card {
+  position:relative;background:none;border:0;box-shadow:none;display:grid;
+  min-height:0;grid-template-columns:48px 1fr;gap:4px 16px;align-items:start;padding:16px 0
+}
+.journey .step-card:not(:last-child)::after {content:"";position:absolute;inset-inline-start:23px;top:63px;bottom:-16px;width:1px;background:var(--line)}
+.journey .step-card .step-num {grid-row:1/4;display:grid;place-items:center;border:1px solid var(--copper);border-radius:50%;width:48px;height:48px;font:600 16px var(--font-base);color:var(--copper)}
+.journey .step-card :is(h3,p,.step-meta) {margin:0;grid-column:2}
+.journey .step-card p {font-size:16px;color:var(--muted)}
+.journey .step-card .step-meta {justify-self:start;color:var(--copper);font-size:14px}
+.journey .plan-note {margin:12px 0}
+@media(max-width:900px){
+  .journey,.advisory-grid {grid-template-columns:1fr;gap:16px}
+  .journey-intro p:not(.eyebrow) {font-size:16px}
+  .site-footer .footer-legal .registration {font-size:12px;gap:4px}
+  .plan-hero .show-controls {display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .plan-hero .show-controls button {padding:0;font-size:12px}
+}
+@media(max-width:400px){
+  .site-footer .footer-legal .registration {font-size:11px}
+}
+.plan-hero .show-controls {display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px}
+.plan-hero .show-controls button {padding:0;border-radius:8px;border:1px solid transparent;min-width:0}
+.plan-hero .show-controls button[aria-pressed=true] {background:var(--white);border-color:var(--copper)}
+.showcase .product-preview:not([hidden]) {transform:none;width:100%;display:grid;grid-template-columns:45% minmax(0,1fr);gap:16px;align-items:center}
+.showcase .product-preview.wide:not([hidden]) {grid-template-columns:1fr;gap:6px}
+.product-preview.wide .video-frame {aspect-ratio:16/9}
+html[data-theme] .catalog-site .product-preview .strip-card {background:none;border:0;transform:none;padding:10px;gap:12px}
+.product-preview .strip-card h3 {font-size:26px}
+.product-preview .strip-card p {font-size:16px}
+.product-preview.wide .strip-card > :not(.strip-link) {display:none}
+.product-preview.wide .strip-link {align-self:center}
+.product-preview .strip-card .strip-price {margin:0;padding:0}
+@media(max-width:600px){
+ .showcase .product-preview:not([hidden]) {gap:6px}
+ .product-preview .strip-card h3 {font-size:19px}
+ .product-preview .strip-card p,.product-preview .strip-card .strip-link {font-size:14px}
+ .product-preview .strip-card .strip-kicker {display:none}
+ .plan-hero .show-controls {gap:4px}
+ .plan-hero .show-controls button {font-size:clamp(10px,3vw,14px)}
+}
+
+#products .strip-grid + .plan-note {margin:18px 0;color:var(--muted);line-height:1.65}
+.catalog-site .product-intro .intro-copy .intro-badges {margin-top:22px}
+.showcase .product-preview .video-frame {width:100%}
+.showcase .product-preview .local-demo {height:auto}
+.showcase .product-preview[hidden] {display:none}
+@media(min-width:901px){
+  .plan-hero .showcase {max-width:560px;width:100%;justify-self:center}
+}

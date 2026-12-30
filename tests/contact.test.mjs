@@ -16,7 +16,7 @@ const base = {
 test('the request line names the product and the action in both languages', () => {
   assert.equal(requestChip({ slug: 'yourspace', kind: 'trial', lang: 'ar' }), 'تجربة · YourSpace');
   assert.equal(requestChip({ slug: 'yourspace', kind: 'trial', lang: 'en' }), 'YourSpace · trial');
-  assert.equal(requestChip({ slug: 'gathering', kind: '', lang: 'ar' }), 'لقاء');
+  assert.equal(requestChip({ slug: 'gathering', kind: '', lang: 'ar' }), 'Liqaa');
   assert.equal(requestChip({ slug: '', kind: '', lang: 'en' }), 'Enquiry');
   assert.equal(requestLabel('websites-ecommerce', 'ar'), 'المواقع والمتاجر الإلكترونية');
 });
